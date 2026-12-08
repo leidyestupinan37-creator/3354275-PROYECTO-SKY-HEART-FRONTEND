@@ -1,0 +1,129 @@
+/* =========================
+   TIPOGRAFÍAS GENERALES
+========================= */
+
+/* Todo el texto pequeño */
+body,
+p,
+span,
+a,
+button,
+input,
+textarea,
+label,
+.prod-desc,
+.badge-categoria-main,
+.tag-agotado,
+.cart-badge,
+.nav-menu a {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Títulos grandes */
+h1,
+h2,
+h3,
+.section-title,
+.placeholder-text-img,
+.brand-text-exacto,
+.frase-interna {
+    font-family: 'Playfair Display', serif !important;
+}
+
+/* Tamaños recomendados */
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+h3,
+.placeholder-text-img {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Centrado del botón superior de categoría */
+.categoria-header-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.badge-categoria-main {
+    border: 1.5px solid #6E5A5F;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #6E5A5F;
+    background-color: #ffffff;
+}
+
+/* HERO */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 40px;
+}
+
+.card-frase {
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+}
+
+.frase-interna {
+    font-size: 20px;
+    color: #6E5A5F;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.card-imagen-destacada {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.label-boceto-img {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background-color: #FFF5EE;
+    padding: 0 10px;
+    font-size: 14px;
+    color: #6E5A5F;
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .about-grid,
+    .maps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+}

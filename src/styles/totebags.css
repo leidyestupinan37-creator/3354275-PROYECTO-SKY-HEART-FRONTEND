@@ -1,0 +1,199 @@
+/* Centrado del botón superior de categoría */
+.categoria-header-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.badge-categoria-main {
+    border: 1.5px solid #6E5A5F;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #6E5A5F;
+    background-color: #ffffff;
+}
+
+/* Rediseño del área superior en dos bloques simétricos */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 40px;
+}
+
+.card-frase {
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+}
+
+.frase-interna {
+    font-size: 18px;
+    color: #6E5A5F;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.card-imagen-destacada {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.label-boceto-img {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background-color: #FFF5EE;
+    padding: 0 10px;
+    font-size: 14px;
+    color: #6E5A5F;
+}
+
+/* Alineación de la Grilla de Productos estilo Boceto */
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tarjeta-producto {
+    background-color: #ffffff;
+    border: 2px solid #e2dedc;
+    border-radius: 16px;
+    padding: 20px;
+    width: calc(25% - 23px); /* Ajusta perfectamente 4 elementos en la primera fila */
+    min-width: 230px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    
+    /* Activamos Flexbox para poder controlar el orden vertical */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Estructura del indicador de Agotado del boceto con punto rojo */
+.status-agotado-wrapper {
+    position: absolute;
+    top: -14px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+}
+
+.punto-rojo {
+    width: 12px;
+    height: 12px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.tag-agotado {
+    background-color: #ffffff;
+    border: 1.5px solid #6E5A5F;
+    color: #6E5A5F;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+/* Detalles internos de los productos (IMAGEN EN EL CENTRO) */
+.contenedor-img {
+    border: 2px solid #6E5A5F;
+    background-color: #ffffff;
+    border-radius: 10px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    
+    /* Propiedades de alineación al centro y orden */
+    width: 100%;
+    align-self: center; 
+    order: 1; /* Primero va el contenedor de la imagen */
+}
+
+.contenedor-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* TÍTULO DE LA IMAGEN ABAJO */
+.placeholder-text-img {
+    font-weight: 600;
+    color: #6E5A5F;
+    text-align: center;
+    margin: 8px 0 4px 0;
+    order: 2; /* Se posiciona inmediatamente abajo de la imagen */
+}
+
+.prod-desc {
+    text-align: center;
+    color: #9F8E93;
+    margin-bottom: 15px;
+    font-size: 14px;
+    order: 3; /* Va debajo del título */
+}
+
+.prod-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: auto; /* Empuja el footer al fondo si el texto varía de tamaño */
+    order: 4; /* Al final de la tarjeta */
+    width: 100%;
+}
+
+.prod-precio-icon {
+    color: #85bb65; /* Color verde billete del boceto */
+    font-size: 20px;
+}
+
+
+
+@keyframes pulsoWhatsapp {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-grid, .maps-grid {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        padding: 15px 20px;
+    }
+    .section-title {
+        font-size: 1.9rem;
+    }
+}

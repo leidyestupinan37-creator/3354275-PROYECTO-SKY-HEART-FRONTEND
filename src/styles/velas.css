@@ -1,0 +1,235 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y RESET
+   ========================================================================== */
+:root {
+  --color-boceto-main: #6E5A5F;
+  --color-boceto-bg-tag: #FFF5EE;
+  --color-boceto-muted: #9F8E93;
+  --color-boceto-border: #e2dedc;
+  --color-precio: #85bb65;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #20ba5a;
+  --color-tooltip-bg: #4a3b4e;
+  --font-principal: 'Poppins', 'Outfit', sans-serif;
+}
+
+body {
+  padding-top: 20px;
+  font-family: var(--font-principal);
+  background-color: #ffffff;
+  color: #333333;
+}
+
+/* ==========================================================================
+   2. CABECERA Y HERO (SECCIÓN DESTACADA)
+   ========================================================================== */
+
+/* Centrado del botón/badge superior de categoría */
+.categoria-header-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.badge-categoria-main {
+  border: 1.5px solid var(--color-boceto-main);
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--color-boceto-main);
+  background-color: #ffffff;
+}
+
+/* Layout del Hero (Grilla de 2 columnas) */
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto 50px auto; 
+  padding: 0 40px;
+}
+
+.card-frase {
+  background-color: #ffffff;
+  border: 2px solid var(--color-boceto-main);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 280px;
+}
+
+.frase-interna {
+  font-size: 18px;
+  color: var(--color-boceto-main);
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+}
+
+.card-imagen-destacada {
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid var(--color-boceto-main);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.label-boceto-img {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background-color: var(--color-boceto-bg-tag);
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--color-boceto-main);
+  z-index: 10;
+}
+
+.card-imagen-destacada img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   3. GRILLA DE PRODUCTOS Y TARJETAS
+   ========================================================================== */
+
+.grid-productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.tarjeta-producto {
+  background-color: #ffffff;
+  border: 2px solid var(--color-boceto-border);
+  border-radius: 16px;
+  padding: 20px;
+  flex: 1 1 calc(25% - 30px); 
+  min-width: 240px;
+  max-width: calc(33.33% - 20px);
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Badge de Estado Agotado */
+.status-agotado-wrapper {
+  position: absolute;
+  top: -14px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.punto-rojo {
+  width: 12px;
+  height: 12px;
+  background-color: #ff0000;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tag-agotado {
+  background-color: #ffffff;
+  border: 1.5px solid var(--color-boceto-main);
+  color: var(--color-boceto-main);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* Imagen y Detalle de Producto */
+.contenedor-img {
+  border: 2px solid var(--color-boceto-main);
+  background-color: #ffffff;
+  border-radius: 10px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.contenedor-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder-text-img {
+  font-weight: 600;
+  color: var(--color-boceto-main);
+}
+
+.prod-desc {
+  text-align: center;
+  color: var(--color-boceto-muted);
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.prod-footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: auto;
+}
+
+.prod-precio-icon {
+  color: var(--color-precio);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+
+
+@keyframes pulsoWhatsapp {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   5. DISEÑO RESPONSIVO (MOBILE & TABLET)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 35px auto 40px auto; 
+    padding: 0 20px;
+  }
+
+  .tarjeta-producto {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+
+}
