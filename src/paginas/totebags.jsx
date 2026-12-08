@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import './totebags.css';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import ImagenHeroUniforme from './imagenes';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import ImagenHeroUniforme from "../componentes/imagenes";
 
 export default function ToteBags() {
     const [cartCount, setCartCount] = useState(0);

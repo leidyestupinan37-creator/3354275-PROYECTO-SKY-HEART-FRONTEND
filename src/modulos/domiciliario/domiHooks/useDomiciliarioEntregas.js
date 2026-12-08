@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { listarPedidos, editarPedido } from "../../../services/pedidoService";
+import { listarPedidos, editarPedido } from "../../../services/PedidosService";
 import { mockPedidos } from "../../../data/mockData";
 
 export const useDomiciliarioEntregas = () => {

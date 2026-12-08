@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import ImagenHeroUniforme from './imagenes';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import Imagenes from "../componentes/imagenes";
 
 const CLAVE_CARRITO = 'carritoTresCorazones';
 
@@ -259,49 +259,46 @@ export default function CajitasEmociones() {
       {/* HERO SECTION */}
       <section className="hero-boceto-container">
         <h1>CAJITAS EMOCIONES</h1>
-        <ImagenHeroUniforme src="img/cajita emociones 2.jpeg" alt="Cajita Emociones Destacada" />
+        <Imagenes src="img/cajita emociones 2.jpeg" alt="Cajita Emociones Destacada" />
         <p>
           Un espacio de oración con 64 tarjetas diseñadas para entregar cada una de tus 9 emociones a
           Dios, encontrando paz en sus versículos, hermosas canciones y reflexiones.
         </p>
-        <Text />
+        <Texto />
       </section>
 
-      {/* MAIN CONTENT */}
-      <main>
-        <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
-        <section className="grid-productos-boceto">
-          {PRODUCTOS.map((prod) => (
-            <div
-              key={prod.id}
-              className="tarjeta-original"
-              data-id={prod.id}
-              data-nombre={prod.nombre}
-              data-precio={prod.precioNum}
-            >
-              <div className="contenedor-img-original">
-                <img src={prod.imagen} alt={prod.nombre} />
-              </div>
+      <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
+      <section className="grid-productos-boceto">
+        {PRODUCTOS.map((prod) => (
+          <div
+            key={prod.id}
+            className="tarjeta-original"
+            data-id={prod.id}
+            data-nombre={prod.nombre}
+            data-precio={prod.precioNum}
+          >
+            <div className="contenedor-img-original">
+              <img src={prod.imagen} alt={prod.nombre} />
+            </div>
+            
+            <div className="tarjeta-cuerpo">
+              <h3>{prod.nombre}</h3>
               
-              <div className="tarjeta-cuerpo">
-                <h3>{prod.nombre}</h3>
-                
-                <div className="footer-tarjeta">
-                  <span className="precio-original">{prod.precioTexto}</span>
-                  <button
-                    className="btn-carrito-original btn-agregar-carrito"
-                    onClick={() => agregarAlCarrito(prod)}
-                    type="button"
-                    aria-label="Agregar al carrito"
-                  >
-                    <i className={`fa-solid ${addedItems[prod.id] ? 'fa-check' : 'fa-cart-shopping'}`}></i>
-                  </button>
-                </div>
+              <div className="footer-tarjeta">
+                <span className="precio-original">{prod.precioTexto}</span>
+                <button
+                  className="btn-carrito-original btn-agregar-carrito"
+                  onClick={() => agregarAlCarrito(prod)}
+                  type="button"
+                  aria-label="Agregar al carrito"
+                >
+                  <i className={`fa-solid ${addedItems[prod.id] ? 'fa-check' : 'fa-cart-shopping'}`}></i>
+                </button>
               </div>
             </div>
-          ))}
-        </section>
-      </main>
+          </div>
+        ))}
+      </section>
 
       {/* WHATSAPP BUTTON */}
       <Whatsapp />

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import TarjetaProducto from './tarjetas';
-import './Mugs.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import Tarjetas from "../componentes/tarjetas";
+import '../styles/Mugs.css';
 
 export default function Mugs() {
   const [contadorCarrito, setContadorCarrito] = useState(0);
@@ -93,7 +93,7 @@ export default function Mugs() {
           />
         </div>
 
-        <Text style={{
+        <Texto style={{
           maxWidth: '600px',
           margin: '0 auto',
           fontSize: 'var(--body-size)',
@@ -104,7 +104,7 @@ export default function Mugs() {
           opacity: '0.9'
         }}>
           Acompaña cada momento de oración y reflexión con nuestros mugs artesanales. Un detalle diseñado con amor para llevar mensajes de fe, esperanza y la gracia de Dios a tu mesa cada mañana.
-        </Text>
+        </Texto>
       </section>
 
       <div className="contenedor-titulo-seccion" style={{ textAlign: 'center', margin: '40px 0 20px 0' }}>
@@ -130,7 +130,7 @@ export default function Mugs() {
         padding: '0 20px'
       }}>
         {productos.map((p, index) => (
-          <TarjetaProducto 
+          <Tarjetas 
             key={p.id}
             producto={p}
             index={index}

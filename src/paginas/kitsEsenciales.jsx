@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import ImagenHeroUniforme from './imagenes';
-import './kitsEsenciales.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import Imagenes from "../componentes/imagenes";
+import '../styles/kitsEsenciales.css';
 
 export default function KitsEsenciales() {
     const productos = [
@@ -209,11 +209,11 @@ export default function KitsEsenciales() {
                     
                     {/* Contenedor explícito para asegurar que la imagen se renderice correctamente */}
                     <div style={{ width: '100%', height: '380px', marginBottom: '25px', overflow: 'hidden', borderRadius: '12px' }}>
-                        <ImagenHeroUniforme src="img/kit agenda y termo.jpeg" alt="Kit Esenciales" />
+                        <Imagenes src="img/kit agenda y termo.jpeg" alt="Kit Esenciales" />
                     </div>
 
                     <div className="hero-texto-descripcion">
-                        <Text>Un conjunto pensado para quienes aman la organización, los detalles bonitos y los momentos con propósito. Ideal para regalar o consentirte.</Text>
+                        <Texto>Un conjunto pensado para quienes aman la organización, los detalles bonitos y los momentos con propósito. Ideal para regalar o consentirte.</Texto>
                     </div>
                 </section>
 
@@ -243,7 +243,6 @@ export default function KitsEsenciales() {
             </div>
 
             <Whatsapp />
-            {/* Footer importado */}
             <Footer />
         </div>
     );

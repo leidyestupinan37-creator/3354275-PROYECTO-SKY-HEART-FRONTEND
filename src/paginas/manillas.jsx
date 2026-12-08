@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import TarjetaProducto from './tarjetas';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import Tarjetas from "../componentes/tarjetas";
+import { Texto } from "../componentes/texto.jsx";
+import Imagenes from "../componentes/imagenes";
 
 export default function Manillas() {
     const [cartCount, setCartCount] = useState(0);
@@ -94,13 +96,14 @@ export default function Manillas() {
                 <div className="row g-0 w-100 flex-column align-items-center m-0">
                     <div className="col-12 text-center pt-5 pb-3 px-5">
                         <h1>MANILLAS</h1>
-                        {/* Se eliminó la etiqueta mal escrita <tarjetas/> de aquí */}
                     </div>
                     <div className="col-12 hero-image-container">
-                        <img src="img/manilla fondo.png" alt="Manillas Tres Corazones" />
+                        <Imagenes src="img/manilla fondo.png" alt="Manillas Tres Corazones" />
                     </div>
                     <div className="col-12 text-center px-4">
-                        <p style={{ maxWidth: '600px', margin: '0 auto', lineHeight: '1.6', fontWeight: 400 }}>Cada manilla cuenta una historia de fe, amor y esperanza. Descubre diseños únicos creados para acompañarte cada día y recordarte que los pequeños detalles tienen un gran significado. ✨</p>
+                        <Texto style={{ maxWidth: '600px', margin: '0 auto', lineHeight: '1.6', fontWeight: 400 }}>
+                            Cada manilla cuenta una historia de fe, amor y esperanza. Descubre diseños únicos creados para acompañarte cada día y recordarte que los pequeños detalles tienen un gran significado. ✨
+                        </Texto>
                     </div>
                 </div>
             </section>
@@ -110,7 +113,7 @@ export default function Manillas() {
                 
                 <div className="grid-productos" id="contenedor-productos">
                     {productos.map(p => (
-                        <TarjetaProducto 
+                        <Tarjetas 
                             key={p.id} 
                             producto={p} 
                             onAgregarAlCarrito={agregarAlCarrito} 

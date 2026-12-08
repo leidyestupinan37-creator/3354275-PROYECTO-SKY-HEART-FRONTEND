@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import ImagenHeroUniforme from './imagenes';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import ImagenHeroUniforme from '../componentes/imagenes';
+import '../styles/termos.css';
 
 export default function Termos() {
     const [cartCount, setCartCount] = useState(0);

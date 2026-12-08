@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import ImagenHeroUniforme from './imagenes'; 
-import Tarjetas from './tarjetas';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import Imagenes from "../componentes/imagenes";
+import Tarjetas from "../componentes/tarjetas";
 
 function App() {
     const [cartCount, setCartCount] = useState(0);
@@ -107,16 +107,16 @@ function App() {
                 
                 <div className="seccion-hero-flex">
                     <div style={{ flex: '1', display: 'flex', justifyContent: 'flex-end' }}>
-                        <ImagenHeroUniforme 
+                        <Imagenes 
                             src="img/fondo de pantalla croche.png" 
                             alt="Tres Corazones" 
                             style={{ width: '100%', maxWidth: '480px', height: 'auto', boxShadow: '0 15px 30px rgba(0,0,0,0.15)', borderRadius: '0px' }} 
                         />
                     </div>
                     <div style={{ flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'left' }}>
-                        <Text className="mb-0" style={{ color: '#5A506A', maxWidth: '400px', fontSize: 'var(--body-size)', fontWeight: 300, lineHeight: 1.6, fontFamily: 'var(--font-body)' }}>
+                        <Texto className="mb-0" style={{ color: '#5A506A', maxWidth: '400px', fontSize: 'var(--body-size)', fontWeight: 300, lineHeight: 1.6, fontFamily: 'var(--font-body)' }}>
                             Tejiendo la fe, puntada a puntada. Encuentra aquí el detalle espiritual que acompaña tu camino y llena tu hogar de bendiciones.
-                        </Text>
+                        </Texto>
                     </div>
                 </div>
             </section>

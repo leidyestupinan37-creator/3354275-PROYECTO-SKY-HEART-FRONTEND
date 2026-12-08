@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import './olvidarcontraseña.css';
+import '../styles/olvidarcontraseña.css';
 
 export default function OlvidarContrasena() {
   const navigate = useNavigate();

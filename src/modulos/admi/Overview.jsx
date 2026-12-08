@@ -1,6 +1,6 @@
-import HeaderAdmin from "./componentes/HeaderAdmin";
-import TablaAdmin from "./componentes/TablaAdmin";
-import { useAdminPanel } from "./hooks/useAdminPanel";
+import HeaderAdmin from "./admiComponentes/Header";
+import TablaAdmin from "./admiComponentes/Tablas";
+import { useAdminPanel } from "./admiHooks/useAdminPanel";
 
 export default function Overview() {
   const { bodega, pedidos, loading, error, recargar } = useAdminPanel();
@@ -19,7 +19,9 @@ export default function Overview() {
       {error && (
         <div className="alerta-error">
           <span>{error}</span>
-          <button type="button" onClick={recargar}>Reintentar</button>
+          <button type="button" onClick={recargar}>
+            Reintentar
+          </button>
         </div>
       )}
 
@@ -30,16 +32,19 @@ export default function Overview() {
           <div className="kpis-grid">
             <div className="kpi-card">
               <span>Bodegas activas</span>
-              <strong>{bodega.length}</strong>
+              <strong>{Array.isArray(bodega) ? bodega.length : 0}</strong>
             </div>
             <div className="kpi-card">
               <span>Pedidos registrados</span>
-              <strong>{pedidos.length}</strong>
+              <strong>{Array.isArray(pedidos) ? pedidos.length : 0}</strong>
             </div>
           </div>
 
           <h3>Últimos pedidos</h3>
-          <TablaAdmin columnas={columnasPedidos} filas={pedidos} />
+          <TablaAdmin
+            columnas={columnasPedidos}
+            filas={Array.isArray(pedidos) ? pedidos : []}
+          />
         </>
       )}
     </section>
