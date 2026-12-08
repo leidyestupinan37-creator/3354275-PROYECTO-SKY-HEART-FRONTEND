@@ -1,0 +1,11 @@
+import apiClient from "./client";
+
+export const loginRequest = async ({ user, pass }) => {
+  const { data } = await apiClient.post("/api/auth/login", { user, pass });
+  return data;
+};
+
+export const registroRequest = async (payload) => {
+  const { data } = await apiClient.post("/api/usuarios-auth/registro", payload);
+  return data;
+};
