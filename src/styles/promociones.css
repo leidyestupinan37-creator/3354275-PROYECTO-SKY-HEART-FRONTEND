@@ -1,0 +1,570 @@
+:root {
+    --rosa-algodon: #F7D6E0;
+    --durazno-suave: #F6D1B1;
+    --crema-vainilla: #FFF4E8;
+    --rosa-maquillaje: #EFC3D5;
+    --lila-nube: #DCCEF9;
+    --beige-latte: #D8C3A5;
+    --verde-menta: #CFE8D6;
+    --rosado-nude: #EBCBC0;
+    
+    --lavanda-elegante: #CDB4DB;
+    --azul-bebe: #BDE0FE;
+    --blush-rosado: #FAE1DD;
+    --ivory-rosita: #F8EDEB;
+    --cafe-rosado: #A26769;
+    --caramelo-suave: #9C6644;
+    --malva-oscuro: #6D6875;
+    --dorado-logo: #D4A373; /* Tono dorado elegante extraído de tu logotipo */
+    --whatsapp-color: #25D366;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--crema-vainilla);
+    background-image: radial-gradient(rgba(212, 163, 115, 0.12) 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--malva-oscuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 130px 20px 50px 20px; /* <--- Cámbialo de 100px a 130px */
+    overflow-x: hidden;
+}
+
+/* ==========================================
+    NUEVA BARRA DE NAVEGACIÓN SUPERIOR
+   ========================================== */
+.navbar-superior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000; /* Asegura que flote sobre todo lo demás */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-mini-logo {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dorado-logo);
+    letter-spacing: 0.5px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* ESTILOS CORREGIDOS PARA EL CARRITO Y SU INSIGNIA */
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-icon {
+    color: var(--malva-oscuro);
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.cart-link:hover .nav-icon {
+    color: var(--dorado-logo);
+    transform: scale(1.1);
+}
+
+#cart-quantity-badge {
+    background-color: var(--dorado-logo);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 50px;
+    min-width: 18px;
+    text-align: center;
+    display: inline-block;
+}
+
+.nav-menu-btn {
+    background: none;
+    border: none;
+    color: var(--malva-oscuro);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-menu-btn:hover {
+    color: var(--dorado-logo);
+    transform: scale(1.1);
+}
+
+/* ==========================================
+    HEADER Y ESTILO DE LOGO PRINCIPAL (CORREGIDO CON RESPIRO)
+   ========================================== */
+header {
+    text-align: center;
+    margin-top: 15px; /* Respiro superior para igualar al HTML */
+    margin-bottom: 40px;
+    width: 100%;
+    position: relative;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;      /* Baja un poco más todo el conjunto del header */
+    margin-bottom: 40px;
+    padding: 35px 0;       /* Da más espacio vertical interno */
+    position: relative; 
+    max-width: 1300px;     /* Amplía el ancho máximo para separar los extremos */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo-imagen-top {
+    max-width: 480px;
+    width: 100%;
+    height: auto;
+    display: inline-block;
+    filter: drop-shadow(0 12px 24px rgba(212, 163, 115, 0.15));
+    animation: flotarLogo 3.5s ease-in-out infinite;
+    z-index: 2;
+    margin: 0 auto;        /* Asegura que el logo esté estrictamente centrado */
+}
+
+/* POSICIONAMIENTO MÁS SEPARADO Y CENTRADAS VERTICALMENTE */
+.img-flotante-izq, .img-flotante-der {
+    position: absolute;
+    top: 52%;              /* Las baja un pequeño toque adicional respecto al centro */
+    transform: translateY(-50%); 
+    width: 220px;       
+    height: 340px;      
+    object-fit: cover;  
+    opacity: 0.25;      
+    pointer-events: none;
+    z-index: 1;
+}
+
+.img-flotante-izq {
+    left: 1%;              /* Más hacia el borde extremo izquierdo */
+    animation: levitarIzq 4s ease-in-out infinite;
+}
+
+.img-flotante-der {
+    right: 1%;             /* Más hacia el borde extremo derecho */
+    animation: levitarDer 4.5s ease-in-out infinite;
+}
+
+.subtitle {
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--dorado-logo);
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* ANIMACIONES CORREGIDAS SUTILES */
+@keyframes flotarLogo {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+@keyframes levitarIzq {
+    0%, 100% { transform: translateY(-50%) translateY(0px); }
+    50% { transform: translateY(-50%) translateY(-12px); }
+}
+
+@keyframes levitarDer {
+    0%, 100% { transform: translateY(-50%) translateY(-12px); }
+    50% { transform: translateY(-50%) translateY(0px); }
+}
+
+/* ==========================================
+    RECUADRO DE BENEFICIOS (MEJORADO)
+   ========================================== */
+.beneficios-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 50px;
+}
+
+.beneficio-mini-card {
+    background-color: rgba(245, 235, 230, 0.75); /* Agregada ligera transparencia */
+    backdrop-filter: blur(5px); /* Efecto cristal sutil */
+    border: 1px solid #D9C3B0; 
+    border-radius: 18px; 
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.beneficio-mini-card i {
+    font-size: 1.6rem;
+    color: var(--cafe-rosado);
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.beneficio-mini-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--cafe-rosado);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.beneficio-mini-card p {
+    font-size: 0.85rem;
+    color: #8a8194;
+}
+
+.beneficio-mini-card:hover {
+    background-color: #ffffff;
+    transform: translateY(-5px); /* Un poco más de elevación para dinamismo */
+    border-color: var(--dorado-logo); /* Cambia suavemente al dorado de tu marca */
+    box-shadow: 0 12px 24px rgba(162, 103, 105, 0.08);
+}
+
+.beneficio-mini-card:hover i {
+    transform: scale(1.1); /* Efecto pop sutil al icono */
+}
+
+/* ==========================================
+    CONTENEDOR DE TARJETAS PRINCIPALES
+   ========================================== */
+.promo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 50px;
+}
+
+.promo-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-radius: 28px; 
+    padding: 45px 25px 35px 25px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(109, 104, 117, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.promo-card.destacada {
+    background-color: #F3EAE8; 
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(162, 103, 105, 0.06);
+}
+
+.promo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(162, 103, 105, 0.1);
+}
+
+.promo-card.destacada:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.badge {
+    position: absolute;
+    top: 15px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #CFE8D6;
+    color: #4A6B53;
+    padding: 5px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge.especial {
+    background-color: #D6C7EB;
+    color: #5E4B75;
+}
+
+.promo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #4A3E3D;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.promo-description {
+    font-size: 0.9rem;
+    color: #7D7371;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.price-section {
+    margin-bottom: 30px;
+}
+
+.old-price {
+    font-size: 1.1rem;
+    text-decoration: line-through;
+    color: #C2B6B4;
+    margin-right: 10px;
+}
+
+.new-price {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--cafe-rosado);
+}
+
+.btn-interactivo {
+    width: 100%;
+    background-color: transparent;
+    color: var(--dorado-logo);
+    border: 1.5px solid var(--dorado-logo); 
+    padding: 12px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-interactivo:hover {
+    background-color: var(--dorado-logo);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+    RECUADRO DE CUENTA REGRESIVA
+   ========================================== */
+.ticker-container {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 10px;
+}
+
+.ticker-box {
+    background-color: #F7D6E0; 
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    color: var(--cafe-rosado);
+    animation: pulsoTiempo 2s infinite ease-in-out;
+}
+
+/* ==========================================
+    BOTÓN FLOTANTE DE WHATSAPP
+   ========================================== */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--whatsapp-color);
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* Adaptación móvil */
+@media (max-width: 768px) {
+    .promo-card.destacada { transform: scale(1); }
+    .promo-card.destacada:hover { transform: translateY(-8px) scale(1); }
+    .navbar-superior { padding: 0 15px; }
+    .nav-brand-title { font-size: 1.1rem; }
+    
+    /* En celulares se encogen y se pegan más para no pisar el logo */
+    .img-flotante-izq, .img-flotante-der {
+        width: 75px;
+        opacity: 0.15;
+    }
+    .img-flotante-izq { left: 2%; }
+    .img-flotante-der { right: 2%; }
+}
+
+/* ==========================================
+    ESTILOS DEL MENÚ LATERAL
+   ========================================== */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    width: 280px; 
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 2000; 
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.03); 
+    display: flex;
+    flex-direction: column;
+    padding: 25px 30px;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-lateral.open {
+    right: 0;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.btn-cerrar {
+    background: none;
+    border: 1.5px solid #333333;
+    color: #333333;
+    font-size: 1.2rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-cerrar:hover {
+    transform: rotate(90deg);
+    border-color: var(--dorado-logo);
+    color: var(--dorado-logo);
+}
+
+.menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; 
+}
+
+.menu-links li a {
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.menu-links li a.active {
+    color: #B497E3; 
+}
+
+.menu-links li a:hover {
+    color: var(--dorado-logo);
+}
+
+.menu-divisor {
+    border: none;
+    border-top: 1px solid #F0F0F0;
+    margin: 5px 0;
+}
+
+.menu-footer {
+    margin-top: auto; 
+    margin-bottom: 15px;
+}
+
+.btn-registrarse {
+    width: 100%;
+    background-color: #B497E3; 
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(180, 151, 227, 0.25);
+    transition: all 0.3s ease;
+}
+
+.btn-registrarse:hover {
+    background-color: #A282D5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(180, 151, 227, 0.35);
+}
+
+/* ==========================================
+    ANIMACIÓN PARA EL CONTADOR DE TIEMPO ACTIVADO
+   ========================================== */
+#horas, #minutos, #segundos {
+    font-weight: 700;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+@keyframes pulsoTiempo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}

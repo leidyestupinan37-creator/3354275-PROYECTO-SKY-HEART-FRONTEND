@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #f6efe1;
+    color: #4a3b4e;
+    overflow-x: hidden;
+}
+
+/* ANIMACIONES PERSONALIZADAS */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes glowGold { 0% { text-shadow: 0 0 8px rgba(209, 166, 105, 0.2); } 50% { text-shadow: 0 0 25px rgba(209, 166, 105, 0.7), 0 0 40px rgba(209, 166, 105, 0.4); } 100% { text-shadow: 0 0 8px rgba(209, 166, 105, 0.2); } }
+@keyframes flotarSuave { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+@keyframes carruselHorizontal { 0%, 45% { transform: translateX(0%); } 50%, 95% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+@keyframes flotarCajaPar { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
+@keyframes flotarCajaImpar { 0% { transform: translateY(-4px); } 50% { transform: translateY(1px); } 100% { transform: translateY(-4px); } }
+@keyframes pulsoWhatsapp { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #e21818; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); position: sticky; top: 0; z-index: 1000; }
+.logo-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-link span { font-family: 'Outfit', sans-serif; font-weight: 500; color: #d1a669; font-size: 1.35rem; letter-spacing: 1px; }
+.nav-logo-img { height: 42px; width: auto; }
+.hamburger-btn { background: none; border: none; color: #4a3b4e; font-size: 24px; cursor: pointer; padding: 5px 10px; transition: color 0.3s ease; z-index: 1002; }
+.hamburger-btn:hover { color: #9279dc; }
+.nav-menu { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background-color: #ffffff; box-shadow: -5px 0 25px rgba(74, 59, 78, 0.1); display: flex; flex-direction: column; padding: 80px 30px 40px 30px; gap: 20px; transition: right 0.4s ease-in-out; z-index: 1001; }
+.nav-menu.active { right: 0; }
+.nav-menu a { text-decoration: none; color: #4a3b4e; margin: 0; font-family: 'Outfit', sans-serif; font-size: 11pt; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; line-height: 1.2; transition: all 0.3s ease; padding: 8px 0; }
+.nav-menu a:hover, .nav-menu a.active { color: #9279dc; padding-left: 10px; }
+.menu-divider { border: none; border-top: 1px solid rgba(74, 59, 78, 0.1); margin: 10px 0; }
+.menu-btn-login { color: #4a3b4e !important; }
+.menu-btn-register { background-color: #b099df; color: white !important; text-align: center; padding: 11px !important; border-radius: 25px; box-shadow: 0 4px 12px rgba(146, 121, 220, 0.2); font-weight: 500 !important; }
+
+/* HERO */
+.hero-container-flex { display: flex; align-items: stretch; height: 600px; width: 100%; margin-bottom: 40px; }
+.hero-content-left { flex: 1.2; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-left: 5%; padding-right: 5%; }
+.tienda-catolica-titulo { font-family: 'Cinzel Decorative', serif; font-size: 3.2rem; color: #4a3b4e; font-weight: 700; letter-spacing: 2px; line-height: 1.3; margin-bottom: 35px; animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1), glowGold 4s infinite alternate, flotarSuave 5s infinite ease-in-out; display: block; }
+.tienda-catolica-titulo span { font-family: 'Monsieur La Doulaise', cursive; font-size: 4.8rem; color: #d1a669; font-weight: 400; display: block; margin-top: -5px; letter-spacing: 0px; text-transform: none; }
+.btn-products { background-color: #b099df; border: 2px solid #b099df; color: white; padding: 14px 45px; border-radius: 30px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 10.5pt; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; box-shadow: 0 6px 20px rgba(146, 121, 220, 0.3); transition: all 0.4s ease; align-self: center; animation: fadeInUp 1.3s ease-out; }
+.btn-products:hover { background-color: #9c80d4; border-color: #9c80d4; transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 25px rgba(146, 121, 220, 0.5); }
+.hero-slider-right { flex: 0.8; position: relative; overflow: hidden; background-color: #f6efe1; }
+.hero-overlay-lila { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(176, 153, 223, 0.05); z-index: 5; pointer-events: none; }
+.hero-slider-track { display: flex; width: 200%; height: 100%; animation: carruselHorizontal 8s infinite cubic-bezier(0.85, 0, 0.15, 1); }
+.hero-slider-track:hover { animation-play-state: paused; }
+.hero-slider-track img { width: 50%; height: 100%; object-fit: cover; object-position: center center; }
+
+/* PRODUCTOS Y FOOTER */
+.history-section, .products-section { text-align: center; padding: 80px 20px; }
+.section-title { font-family: 'Cinzel Decorative', serif; font-size: 2.6rem; color: #4a3b4e; font-weight: 700; letter-spacing: 1px; }
+.divider { height: 4px; width: 60px; background-color: #d1a669; margin: 18px auto 30px auto; border-radius: 2px; }
+.history-section p { font-family: 'Outfit', sans-serif; font-size: 1.45rem; font-weight: 300; line-height: 1.9; color: #4a3b4e; max-width: 800px; margin-left: auto; margin-right: auto; letter-spacing: 0.8px; }
+.products-section { max-width: 1200px; margin: 0 auto; padding-bottom: 100px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; margin-top: 20px; }
+
+/* SECCIÓN PRODUCTOS REVISADA */
+.product-card { 
+    background-color: #fffdf5; 
+    border-radius: 24px; 
+    padding: 0; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: flex-start; 
+    height: 300px; 
+    box-shadow: 0 10px 35px rgba(74, 59, 78, 0.02); 
+    border: 1px solid rgba(209, 166, 105, 0.08); 
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.5s ease; 
+    overflow: hidden; 
+}
+.products-grid .product-card:nth-child(odd) { animation: flotarCajaImpar 6s infinite ease-in-out; }
+.products-grid .product-card:nth-child(even) { animation: flotarCajaPar 7s infinite ease-in-out; }
+.product-card:hover { animation-play-state: paused; transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 40px rgba(209, 166, 105, 0.15); border-color: rgba(209, 166, 105, 0.4); cursor: pointer; }
+
+.card-logo { 
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+    object-position: center; 
+    margin-bottom: 15px; 
+    opacity: 1; 
+}
+
+.product-card h3 { 
+    font-family: 'Montserrat', sans-serif; 
+    font-size: 1.15rem; 
+    color: #4a3b4e; 
+    font-weight: 500; 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    text-align: center; 
+    padding: 0 10px;
+}
+
+.footer { background-color: #b099df; color: white; text-align: center; padding: 20px 0; font-size: 0.9rem; font-family: 'Outfit', sans-serif; font-weight: 400; letter-spacing: 1px; }
+
+/* WHATSAPP */
+.whatsapp-btn-container { position: fixed; bottom: 30px; right: 30px; display: flex !important; align-items: center !important; flex-direction: row !important; gap: 12px; z-index: 9999; text-decoration: none !important; }
+.whatsapp-texto { background-color: #4a3b4e; color: #ffffff; padding: 10px 18px; border-radius: 20px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transition: opacity 0.3s ease; }
+.whatsapp-btn { background-color: #25D366; color: white !important; width: 60px; height: 60px; border-radius: 50%; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 2rem; position: relative; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); transition: all 0.25s ease; flex-shrink: 0; }
+.whatsapp-btn::before { content: ''; position: absolute; width: 100%; height: 100%; background-color: #25D366; border-radius: 50%; z-index: -1; animation: pulsoWhatsapp 2s infinite; }
+.whatsapp-btn-container:hover .whatsapp-texto { opacity: 1; visibility: visible; }
+.whatsapp-btn-container:hover .whatsapp-btn { transform: scale(1.1); background-color: #20ba5a; }
+
+@media (max-width: 768px) { .about-grid, .maps-grid { grid-template-columns: 1fr; } .navbar { padding: 15px 20px; } .section-title { font-size: 1.9rem; } }

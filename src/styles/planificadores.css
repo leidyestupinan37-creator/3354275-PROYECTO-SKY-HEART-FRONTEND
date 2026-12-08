@@ -1,0 +1,136 @@
+/* --- CONFIGURACIÓN ESTRUCTURAL --- */
+:root {
+    --h1-size: 3.2rem;
+    --h2-size: 2.6rem;
+    --h3-size: 1.15rem;
+    --body-size: 1.1rem;
+    --small-size: 0.85rem;
+    --nav-size: 0.95rem;
+    --color-principal: #6E5A5F;
+    --color-acento: #B29FE4;
+}
+
+/* --- CATEGORÍA HEADER --- */
+.categoria-header-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.badge-categoria-main {
+    border: 1.5px solid var(--color-principal);
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: var(--color-principal);
+    background-color: #ffffff;
+}
+
+/* --- HERO REDISEÑADO --- */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 40px;
+}
+
+.card-frase {
+    background-color: #ffffff;
+    border: 2px solid var(--color-principal);
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+}
+
+.frase-interna {
+    font-size: 18px;
+    color: var(--color-principal);
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.card-imagen-destacada {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid var(--color-principal);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.label-boceto-img {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background-color: #FFF5EE;
+    padding: 0 10px;
+    font-size: 14px;
+    color: var(--color-principal);
+}
+
+/* --- GRILLA DE PRODUCTOS --- */
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tarjeta-producto {
+    background-color: #ffffff;
+    border: 2px solid #e2dedc;
+    border-radius: 16px;
+    padding: 20px;
+    width: calc(25% - 23px);
+    min-width: 230px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* ESTADO AGOTADO CON PUNTO ROJO */
+.status-agotado-wrapper {
+    position: absolute;
+    top: -14px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+}
+
+.punto-rojo {
+    width: 12px;
+    height: 12px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.tag-agotado {
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-principal);
+    color: var(--color-principal);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 768px) {
+    .hero-container { grid-template-columns: 1fr; }
+    .tarjeta-producto { width: calc(50% - 20px); }
+}
