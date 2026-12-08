@@ -1,0 +1,106 @@
+/* --- Estilos Generales --- */
+body, html {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F4EFE6; /* Color de fondo base */
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* --- Hero Section --- */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 40px;
+}
+
+.hero-bloque-imagen {
+    background-color: transparent !important; /* Eliminamos fondo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    height: 450px;
+}
+
+.hero-bloque-imagen img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+.hero-bloque-frase p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300; /* Esto elimina la negrilla y lo hace ligero */
+    font-size: 1.1rem; /* El tamaño que definiste como --body-size */
+    color: #3D334E;
+    line-height: 1.6; /* Mejora la legibilidad al espaciar las líneas */
+    text-align: center; /* Mantén la alineación centrada como en tu estructura */
+    max-width: 600px; /* Opcional: limita el ancho para que no sea una línea muy larga */
+    margin: 0 auto;
+}
+
+/* --- Grilla de Productos --- */
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* AQUÍ ESTABA EL "CUADRADO": La tarjeta tiene fondo blanco */
+.tarjeta-producto {
+    background-color: #ffffff; 
+    border-radius: 20px; /* Bordes redondeados de la tarjeta */
+    padding: 20px;
+    width: calc(25% - 23px);
+    min-width: 230px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* --- Contenedor de Imagen Limpio --- */
+.contenedor-img {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 16px;
+    padding: 20px;
+    
+    /* FORZAMOS TRANSPARENCIA TOTAL */
+    background: transparent !important; 
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.contenedor-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    display: block;
+    border: none !important;
+}
+
+/* --- Detalles --- */
+.prod-desc {
+    text-align: center;
+    color: #9F8E93;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.prod-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+

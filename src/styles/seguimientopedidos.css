@@ -1,0 +1,28 @@
+/* ==================================================
+   1. ESTRUCTURA Y GENERALES
+================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fdfaf5; font-family: 'Georgia', serif; color: #4E3F58; min-height: 100vh; }
+.pedidos { max-width: 900px; margin: auto; padding: 40px 20px; }
+
+/* ==================================================
+   2. TARJETAS (Estructura respetada, diseño ajustado)
+================================================== */
+.titulo-pedidos { text-align: center; margin-bottom: 40px; }
+.pedido-card { background: #ffffff; border: 1px solid #f2eadd; border-radius: 20px; margin-bottom: 25px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+
+.pedido-contenido { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.pedido-imagen { width: 90px; height: 90px; background: #f9f4ec; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 35px; flex-shrink: 0; }
+.pedido-info { flex: 1; text-align: left; padding: 0 15px; }
+.pedido-acciones { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
+
+/* Botones y estados */
+.pedido-acciones button { background: #4E3F58; color: white; border: none; border-radius: 50px; padding: 10px 20px; cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 5px; font-family: 'Georgia', serif; }
+.loading-animation { font-size: 12px; color: #9F87D9; margin-top: 5px; }
+.tracking-status { font-size: 13px; color: #4E3F58; margin-top: 5px; }
+
+/* Responsivo */
+@media(max-width: 768px) {
+    .pedido-contenido { flex-direction: column; text-align: center; }
+    .pedido-info { padding: 15px 0; }
+}

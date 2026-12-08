@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #f6efe1; 
+    color: #4a3b4e;
+    overflow-x: hidden;
+}
+
+
+/* --- SECCIÓN ENCABEZADO --- */
+.contact-header {
+    background-color: #ffffff;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+}
+
+.section-title { 
+    font-family: 'Cinzel Decorative', serif; 
+    font-size: 2.4rem; 
+    color: #4a3b4e; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.divider { 
+    height: 3px; 
+    width: 50px; 
+    background-color: #d1a669; 
+    margin: 15px auto 0; 
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #7a6a7f;
+    margin-top: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* --- CONTENEDOR PRINCIPAL Y GRID --- */
+.contact-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* --- PANEL IZQUIERDO: LOGO --- */
+.contact-logo-wrapper {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    text-align: center;
+}
+
+.contact-brand-img {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.contact-logo-wrapper h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    color: #4a3b4e;
+    margin-bottom: 10px;
+}
+
+.contact-logo-wrapper p {
+    font-size: 1.1rem;
+    color: #7a6a7f;
+    font-style: italic;
+}
+
+/* --- PANEL DERECHO: TARJETAS DE REDES --- */
+.contact-info-wrapper {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.contact-info-wrapper h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #4a3b4e;
+}
+
+.info-intro {
+    font-size: 1rem;
+    color: #7a6a7f;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #4a3b4e;
+    border: 1px solid #faf8f5;
+    background-color: #faf8f5;
+    transition: all 0.3s ease;
+}
+
+.info-card i {
+    font-size: 1.6rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.info-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.info-card p {
+    font-size: 0.85rem;
+    color: #7a6a7f;
+}
+
+/* Hovers Personalizados */
+.whatsapp-card:hover { background-color: #e8f9ee; border-color: #25D366; }
+.whatsapp-card:hover i { color: #25D366; }
+
+.instagram-card:hover { background-color: #fdf0f5; border-color: #e1306c; }
+.instagram-card:hover i { color: #e1306c; }
+
+.facebook-card:hover { background-color: #edf2fa; border-color: #1877f2; }
+.facebook-card:hover i { color: #1877f2; }
+
+.tiktok-card:hover { background-color: #f0f0f2; border-color: #000000; }
+.tiktok-card:hover i { color: #000000; }
+
+/* --- BOTÓN FLOTANTE WHATSAPP (CON ANIMACIÓN) --- */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%; 
+    height: 100%;
+    background-color: #25D366;
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulsoContact 2s infinite;
+}
+
+.whatsapp-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 75px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    background-color: #4a3b4e;
+    color: #ffffff;
+    padding: 8px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    background-color: #20ba5a;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-btn:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+@keyframes pulsoContact {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: #ffffff;
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 60px;
+    border-top: 1px solid #f0e6d2;
+}
+
+.footer p {
+    font-size: 0.95rem;
+    color: #7a6a7f;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .navbar {
+        padding: 15px 20px;
+    }
+    .section-title {
+        font-size: 1.9rem;
+    }
+    .contact-logo-wrapper, .contact-info-wrapper {
+        padding: 30px 20px;
+    }
+}

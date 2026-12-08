@@ -1,0 +1,225 @@
+/* Centrado del botón superior de categoría */
+.categoria-header-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.badge-categoria-main {
+    border: 1.5px solid #6E5A5F;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #6E5A5F;
+    background-color: #ffffff;
+}
+
+/* Rediseño del área superior en dos bloques simétricos */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 40px;
+}
+
+.card-frase {
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+}
+
+.frase-interna {
+    font-size: 18px;
+    color: #6E5A5F;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.card-imagen-destacada {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #6E5A5F;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.label-boceto-img {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background-color: #FFF5EE;
+    padding: 0 10px;
+    font-size: 14px;
+    color: #6E5A5F;
+}
+
+/* Alineación de la Grilla de Productos estilo Boceto */
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Estructura del indicador de Agotado del boceto con punto rojo */
+.status-agotado-wrapper {
+    position: absolute;
+    top: -14px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.punto-rojo {
+    width: 12px;
+    height: 12px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.tag-agotado {
+    background-color: #ffffff;
+    border: 1.5px solid #6E5A5F;
+    color: #6E5A5F;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+/* Detalles internos de los productos */
+.contenedor-img {
+    border: 2px solid #6E5A5F;
+    background-color: #ffffff;
+    border-radius: 10px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.placeholder-text-img {
+    font-weight: 600;
+    color: #6E5A5F;
+}
+
+.prod-desc {
+    text-align: center;
+    color: #9F8E93;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.prod-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.prod-precio-icon {
+    color: #85bb65; /* Color verde billete del boceto */
+    font-size: 20px;
+}
+
+/* Enlace de texto "Comprar por WhatsApp" en la esquina inferior */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: white !important; /* Fuerza a que el icono se vea blanco */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    z-index: 999;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Efecto de onda pulsante verde por detrás */
+.whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #25D366;
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulsoWhatsapp 2s infinite;
+}
+
+.whatsapp-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 75px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    background-color: #4a3b4e;
+    color: #ffffff;
+    padding: 8px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    background-color: #20ba5a;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-btn:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+@keyframes pulsoWhatsapp {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-grid, .maps-grid {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        padding: 15px 20px;
+    }
+    .section-title {
+        font-size: 1.9rem;
+    }
+}
