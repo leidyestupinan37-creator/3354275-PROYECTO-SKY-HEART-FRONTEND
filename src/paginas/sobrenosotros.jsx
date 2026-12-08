@@ -1,9 +1,9 @@
 import React from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import WhatsAppButton from './whatsapp'; // Importamos el componente WhatsAppButton
-import { Text } from './texto'; // Importamos el componente Text
-import './sobrenosotros.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import '../styles/sobrenosotros.css';
 
 export default function SobreNosotros() {
     return (
@@ -74,7 +74,7 @@ export default function SobreNosotros() {
 
             <section className="about-header">
                 <div className="about-header-content">
-                    <Text variant="h1" className="section-title">Sobre Nosotros</Text>
+                    <Texto variant="h1" className="section-title">Sobre Nosotros</Texto>
                 </div>
             </section>
 
@@ -84,29 +84,29 @@ export default function SobreNosotros() {
                         <img src="img/logo-removebg-preview.png" alt="Nuestra Esencia" className="about-img" />
                     </div>
                     <div className="about-text">
-                        <Text variant="h3">Nuestra Esencia</Text>
-                        <Text variant="body">Tres Corazones nace con el profundo deseo de llevar amor, fe y devoción a cada hogar de una manera delicada, moderna y espiritual. Nos dedicamos al diseño y distribución de artículos católicos pensados especialmente para acompañar la oración diaria y fortalecer los lazos familiares de nuestra comunidad.</Text>
-                        <Text variant="body">Nuestra meta es ofrecer elementos con significado que inspiren un encuentro diario con Dios, uniendo la elegancia minimalista con la tradición de nuestra fe.</Text>
+                        <Texto variant="h3">Nuestra Esencia</Texto>
+                        <Texto variant="body">Tres Corazones nace con el profundo deseo de llevar amor, fe y devoción a cada hogar de una manera delicada, moderna y espiritual. Nos dedicamos al diseño y distribución de artículos católicos pensados especialmente para acompañar la oración diaria y fortalecer los lazos familiares de nuestra comunidad.</Texto>
+                        <Texto variant="body">Nuestra meta es ofrecer elementos con significado que inspiren un encuentro diario con Dios, uniendo la elegancia minimalista con la tradición de nuestra fe.</Texto>
                     </div>
                 </div>
 
                 <div className="inspiration-quote">
                     <i className="fas fa-heart" aria-hidden="true"></i>
-                    <Text variant="body">"Donde están dos o tres reunidos en mi nombre, allí estoy yo en medio de ellos. Tres Corazones representa el amor puro que nace desde el cielo para habitar en tu vida diaria."</Text>
+                    <Texto variant="body">"Donde están dos o tres reunidos en mi nombre, allí estoy yo en medio de ellos. Tres Corazones representa el amor puro que nace desde el cielo para habitar en tu vida diaria."</Texto>
                 </div>
 
                 <div className="locations-section">
-                    <Text variant="h3">Nuestras Tiendas</Text>
+                    <Texto variant="h3">Nuestras Tiendas</Texto>
                     <div className="maps-grid">
                         <div className="map-card">
                             <h4><i className="fas fa-map-marker-alt" aria-hidden="true"></i> Tienda Cajicá</h4>
-                            <Text variant="body">Visítanos y conoce de cerca todos nuestros catálogos y detalles especiales.</Text>
+                            <Texto variant="body">Visítanos y conoce de cerca todos nuestros catálogos y detalles especiales.</Texto>
                             <iframe className="map-iframe" title="Mapa Tienda Cajicá" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15901.442978716183!2d-74.03757345!3d4.92972415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f87efd90e0b31%3A0x6bde3347f3b508f2!2sCajic%C3%A1%2C%20Cundinamarca!5e0!3m2!1ses!2sco!4v1717360000000!5m2!1ses!2sco" allowFullScreen="" loading="lazy"></iframe>
                         </div>
 
                         <div className="map-card">
                             <h4><i className="fas fa-map-marker-alt" aria-hidden="true"></i> Tienda Bogotá</h4>
-                            <Text variant="body">Encuentra nuestros productos exclusivos y asesoría personalizada en la ciudad.</Text>
+                            <Texto variant="body">Encuentra nuestros productos exclusivos y asesoría personalizada en la ciudad.</Texto>
                             <iframe className="map-iframe" title="Mapa Tienda Bogotá" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15904.776632402123!2d-74.072092!3d4.6482837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9a2b5e2d6771%3A0xda010eb30e7939ab!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1ses!2sco!4v1717360100000!5m2!1ses!2sco" allowFullScreen="" loading="lazy"></iframe>
                         </div>
                     </div>
@@ -115,7 +115,7 @@ export default function SobreNosotros() {
 
             <div className="social-showcase">
                 <div className="social-showcase-content">
-                    <Text variant="body">Síguenos en nuestras redes sociales</Text>
+                    <Texto variant="body">Síguenos en nuestras redes sociales</Texto>
                     <div className="social-icons-flex">
                         <a href="https://www.instagram.com/trescorazoness_?igsh=MXBibngxczJyZTRrMw==" className="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fab fa-instagram" aria-hidden="true"></i></a>
                         <a href="https://www.facebook.com/share/192MmNfRfh/" className="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" aria-hidden="true"></i></a>
@@ -126,7 +126,7 @@ export default function SobreNosotros() {
 
             <Footer />
 
-            <WhatsAppButton />
+            <Whatsapp />
         </>
     );
 }

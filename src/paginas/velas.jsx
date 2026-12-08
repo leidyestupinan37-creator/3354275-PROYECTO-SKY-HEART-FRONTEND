@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import './velas.css';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import ImagenHeroUniforme from './imagenes';
+import '../styles/velas.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import Imagenes from "../componentes/imagenes";
 
 export default function VelasPage() {
   const [cartCount, setCartCount] = useState(0);
@@ -266,7 +266,7 @@ export default function VelasPage() {
         <h1>VELAS</h1>
         
         <div className="hero-bloque-imagen">
-          <img src="img/Fondo de pantalla velas.png" alt="Velas Tres Corazones" className="logo-central-original" />
+          <Imagenes src="img/Fondo de pantalla velas.png" alt="Velas Tres Corazones" className="logo-central-original" />
         </div>
 
         <div className="hero-texto">

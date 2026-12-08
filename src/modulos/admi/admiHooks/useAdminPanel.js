@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { listarInventarioBodega } from "../../../services/bodegaService";
-import { listarPedidos } from "../../../services/pedidoService";
+import { listarPedidos } from "../../../services/PedidosService";
 import { mockBodega, mockPedidos } from "../../../data/mockData";
 
 export const useAdminPanel = () => {

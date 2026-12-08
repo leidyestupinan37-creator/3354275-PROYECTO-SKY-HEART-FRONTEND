@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import './agendas.css';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
+import '../styles/agendas.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
 
 function Agendas() {
   const [cartCount, setCartCount] = useState(0);

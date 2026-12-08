@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import './contacto.css'; 
-import Whatsapp from './whatsapp';
-import Footer from './Footer';
+import Navbar from "../componentes/Navbar";
+import '../styles/contacto.css';
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
 
 export default function Contacto() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

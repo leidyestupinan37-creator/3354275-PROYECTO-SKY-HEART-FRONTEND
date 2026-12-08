@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import './carrito.css'; // Asegúrate de importar tus estilos de carrito actualizados
-import Navbar from './Navbar'; // 1. Importas tu componente Navbar aquí arriba
+import '../styles/carrito.css'; // Asegúrate de importar tus estilos de carrito actualizados
+import Navbar from "../componentes/Navbar";// 1. Importas tu componente Navbar aquí arriba
 
 function Carrito() {
   const [carrito, setCarrito] = useState([]);

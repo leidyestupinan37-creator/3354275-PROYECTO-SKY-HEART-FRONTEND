@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import Navbar from './Navbar'; 
-import Footer from './Footer';
-import WhatsAppButton from './whatsapp';
-import { Text } from './texto'; // Importamos el componente Text
-import './seguimientopedidos.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import '../styles/seguimientopedidos.css';
 
 export default function SeguimientoPedidos() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -160,8 +160,8 @@ export default function SeguimientoPedidos() {
 
       <main className="container my-5 flex-grow-1">
         <section className="text-center mb-5">
-          <Text variant="h1">Seguimiento de Pedidos</Text>
-          <Text variant="body" className="text-muted">Rastrea interactivamente cada etapa de tu paquete en tiempo real.</Text>
+          <Texto variant="h1">Seguimiento de Pedidos</Texto>
+          <Texto variant="body" className="text-muted">Rastrea interactivamente cada etapa de tu paquete en tiempo real.</Texto>
         </section>
 
         {/* Pedido 1 */}
@@ -173,8 +173,8 @@ export default function SeguimientoPedidos() {
           <div className="row align-items-center">
             <div className="col-md-2 text-center fs-1">🎁</div>
             <div className="col-md-6">
-              <Text variant="small" className="mb-1 text-muted">Realizado el: 12/06/2026</Text>
-              <Text variant="h3">Cajita Emociones</Text>
+              <Texto variant="small" className="mb-1 text-muted">Realizado el: 12/06/2026</Texto>
+              <Texto variant="h3">Cajita Emociones</Texto>
               <strong>Total: $40.000</strong>
             </div>
             <div className="col-md-4 text-md-end mt-3 mt-md-0">
@@ -218,8 +218,8 @@ export default function SeguimientoPedidos() {
           <div className="row align-items-center">
             <div className="col-md-2 text-center fs-1">🕯️</div>
             <div className="col-md-6">
-              <Text variant="small" className="mb-1 text-muted">Realizado el: 15/06/2026</Text>
-              <Text variant="h3">Vela Sagrada Familia</Text>
+              <Texto variant="small" className="mb-1 text-muted">Realizado el: 15/06/2026</Texto>
+              <Texto variant="h3">Vela Sagrada Familia</Texto>
               <strong>Total: $40.000</strong>
             </div>
             <div className="col-md-4 text-md-end mt-3 mt-md-0">
@@ -255,7 +255,7 @@ export default function SeguimientoPedidos() {
         </div>
       </main>
 
-      <WhatsAppButton />
+      <Whatsapp />
       <Footer />
     </div>
   );

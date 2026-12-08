@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import Whatsapp from './whatsapp';
-import { Text } from './texto';
-import TarjetaProducto from './tarjetas';
-import './planificadores.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import Tarjetas from "../componentes/tarjetas";
+import { Texto } from "../componentes/texto.jsx";
+import '../styles/planificadores.css';
 
 const CLAVE_CARRITO = 'carritoTresCorazones';
 
@@ -124,7 +124,7 @@ export default function Planificadores() {
           />
         </div>
 
-        <Text style={{ 
+        <Texto style={{ 
           maxWidth: '600px', 
           color: '#555', 
           fontSize: 'var(--body-size)', 
@@ -134,7 +134,7 @@ export default function Planificadores() {
           margin: '0 auto'
         }}>
           Un espacio creado para organizar tus días, inspirar tus sueños y acompañarte en cada meta que deseas alcanzar.
-        </Text>
+        </Texto>
       </section>
 
       {/* SECCIÓN DE PRODUCTOS */}
@@ -162,7 +162,7 @@ export default function Planificadores() {
           padding: '0 20px'
         }}>
           {productos.map((prod, index) => (
-            <TarjetaProducto 
+            <Tarjetas 
               key={prod.id}
               producto={prod}
               index={index}

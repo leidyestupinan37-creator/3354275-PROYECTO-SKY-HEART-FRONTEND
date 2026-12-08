@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Navbar from './Navbar';
-import Whatsapp from './whatsapp';
-import Footer from './Footer';
-
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
 function App() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [detalleAbiertoId, setDetalleAbiertoId] = useState(null);

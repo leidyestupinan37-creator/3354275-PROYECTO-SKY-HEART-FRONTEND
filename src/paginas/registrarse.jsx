@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import './registrarse.css';
+import '../styles/registrarse.css';
 
 export default function Registrarse() {
   const [formData, setFormData] = useState({

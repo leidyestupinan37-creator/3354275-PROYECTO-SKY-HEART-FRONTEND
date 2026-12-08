@@ -1,19 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import './promociones.css';
-import Navbar from './Navbar';
-import Whatsapp from './whatsapp';
-import Footer from './Footer';
+import Footer from '../componentes/Footer';
+import Navbar from '../componentes/Navbar';
+import Whatsapp from '../componentes/whatsapp';
+import '../styles/promociones.css';
+
+import imagenJesusImg from '../assets/IMAGEN-JESUS-ANUNCIOS.jpeg';
+import logoPreviewImg from '../assets/logo-removebg-preview.png';
 
 export default function Promociones() {
-  const [menuAbierto, setMenuAbierto] = useState(false);
-  const [cantidadCarrito, setCantidadCarrito] = useState(0);
   const [promociones, setPromociones] = useState([]);
   const [tiempoRestante, setTiempoRestante] = useState((2 * 3600) + (45 * 60));
 
   useEffect(() => {
-    const carritoGuardado = JSON.parse(localStorage.getItem('carritoTresCorazones')) || [];
-    setCantidadCarrito(carritoGuardado.length);
-
     const intervalo = setInterval(() => {
       setTiempoRestante((prevTiempo) => {
         if (prevTiempo <= 0) {
@@ -37,41 +35,26 @@ export default function Promociones() {
 
   return (
     <>
-      <Navbar/>
-      
+      <Navbar />
 
-      {/* MENÚ LATERAL */}
-      <div id="menu-lateral" className={`menu-lateral ${menuAbierto ? 'open' : ''}`}>
-        <div className="menu-header">
-          <button 
-            id="btn-cerrar-menu" 
-            className="btn-cerrar" 
-            aria-label="Cerrar menú"
-            onClick={() => setMenuAbierto(false)}
-          >
-            <i className="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <ul className="menu-links">
-          <li><a href="paginaprincipal.html">INICIO</a></li>
-          <li><a href="promociones.html" className="active">PROMOCIONES</a></li>
-          <li><a href="sobrenosotros.html">SOBRE NOSOTROS</a></li>
-          <li><a href="mispedidos.html">MIS PEDIDOS</a></li>
-          <li><a href="contacto.html">CONTACTO</a></li>
-          <hr className="menu-divisor" />
-          <li><a href="login.html">INICIAR SESION</a></li>
-        </ul>
-        <div className="menu-footer">
-          <a href="registrarse.html" className="btn-registrarse" style={{ textDecoration: 'none' }}>Registrarse</a>
-        </div>
-      </div>
-
-      {/* HEADER IDÉNTICO AL HTML ORIGINAL */}
-      <header>
+      {/* HEADER DE PROMOCIONES */}
+      <header style={{ marginTop: '75px' }}>
         <div className="logo-container">
-          <img src="/img/IMAGEN JESUS ANUNCIOS.jpeg" alt="Detalle Izquierda" className="img-flotante-izq" />
-          <img src="/img/logo-removebg-preview.png" alt="Logo Tres Corazones" className="logo-imagen-top" />
-          <img src="/img/IMAGEN JESUS ANUNCIOS.jpeg" alt="Detalle Derecha" className="img-flotante-der" />
+          <img
+            src={imagenJesusImg}
+            alt="Detalle Izquierda"
+            className="img-flotante-izq"
+          />
+          <img
+            src={logoPreviewImg}
+            alt="Logo Tres Corazones"
+            className="logo-imagen-top"
+          />
+          <img
+            src={imagenJesusImg}
+            alt="Detalle Derecha"
+            className="img-flotante-der"
+          />
         </div>
         <p className="subtitle">Descuentos exclusivos de temporada</p>
       </header>
@@ -98,8 +81,13 @@ export default function Promociones() {
       {/* CONTENEDOR DE PROMOCIONES */}
       <main className="promo-container" id="contenedor-promos">
         {promociones.length === 0 ? (
-          <div className="promo-vacia" style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px 0' }}>
-            <h2 style={{ fontSize: '1.3rem', fontWeight: '500' }}>No hay promociones disponibles aún.</h2>
+          <div
+            className="promo-vacia"
+            style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px 0' }}
+          >
+            <h2 style={{ fontSize: '1.3rem', fontWeight: '500' }}>
+              No hay promociones disponibles aún.
+            </h2>
           </div>
         ) : (
           promociones.map((promo, index) => (
@@ -120,9 +108,8 @@ export default function Promociones() {
         </div>
       </div>
 
-        <Whatsapp />
-       <Footer />
-      
+      <Whatsapp />
+      <Footer />
     </>
   );
 }

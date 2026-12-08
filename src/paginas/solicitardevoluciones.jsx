@@ -2,11 +2,11 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import WhatsAppButton from './whatsapp';
-import { Text } from './texto';
-import './solicitardevoluciones.css';
+import Navbar from "../componentes/Navbar";
+import Whatsapp from "../componentes/whatsapp";
+import Footer from "../componentes/Footer";
+import { Texto } from "../componentes/texto.jsx";
+import '../styles/solicitardevoluciones.css';
 
 export default function Solicitardevoluciones() {
     const [nombreArchivo, setNombreArchivo] = useState('o arrastra tus archivos aquí');
@@ -108,12 +108,12 @@ export default function Solicitardevoluciones() {
 
             <div className="contenedor-principal flex-grow-1">
                 <header className="titulo-seccion mb-4" style={{ display: 'block', visibility: 'visible', opacity: 1 }}>
-                    <Text variant="h1" style={{ fontSize: '2rem', color: '#333333', fontWeight: 'bold', display: 'block', visibility: 'visible', margin: '0 0 8px 0' }}>
+                    <Texto variant="h1" style={{ fontSize: '2rem', color: '#333333', fontWeight: 'bold', display: 'block', visibility: 'visible', margin: '0 0 8px 0' }}>
                         Devoluciones
-                    </Text>
-                    <Text variant="body" className="subtitulo-seccion text-muted" style={{ color: '#666666', fontSize: '0.95rem', marginBottom: '15px' }}>
+                    </Texto>
+                    <Texto variant="body" className="subtitulo-seccion text-muted" style={{ color: '#666666', fontSize: '0.95rem', marginBottom: '15px' }}>
                         Gestiona tus solicitudes de devolución de forma rápida y sencilla
-                    </Text>
+                    </Texto>
                     <nav className="migas-container">
                         <Link to="/inicio">Inicio</Link>
                         <span> &gt; </span>
@@ -125,10 +125,10 @@ export default function Solicitardevoluciones() {
 
                 <form className="formulario-devolucion" id="formDevolucion" ref={formRef} onSubmit={(e) => e.preventDefault()}>
                     <div className="card-pedido">
-                        <Text variant="body"><strong>Pedido:</strong> #12345</Text>
-                        <Text variant="body"><strong>Fecha:</strong> 30/03/2026</Text>
+                        <Texto variant="body"><strong>Pedido:</strong> #12345</Texto>
+                        <Texto variant="body"><strong>Fecha:</strong> 30/03/2026</Texto>
                         <div className="d-flex align-items-center gap-2 flex-wrap">
-                            <label htmlFor="productoSelect" className="m-0"><Text variant="body"><strong>Producto a devolver *</strong></Text></label>
+                            <label htmlFor="productoSelect" className="m-0"><Texto variant="body"><strong>Producto a devolver *</strong></Texto></label>
                             <select 
                                 id="productoSelect" 
                                 className="form-select form-select-sm d-inline-block w-auto border-0 bg-light fw-semibold" 
@@ -145,7 +145,7 @@ export default function Solicitardevoluciones() {
                     </div>
 
                     <div className="input-group">
-                        <label htmlFor="motivoSelect"><Text variant="body">Motivo de la devolución *</Text></label>
+                        <label htmlFor="motivoSelect"><Texto variant="body">Motivo de la devolución *</Texto></label>
                         <select id="motivoSelect" required>
                             <option value="">Seleccionar motivo</option>
                             <option value="dañado">Producto dañado</option>
@@ -154,12 +154,12 @@ export default function Solicitardevoluciones() {
                     </div>
 
                     <div className="input-group">
-                        <label htmlFor="descripcionText"><Text variant="body">Cuéntanos más (Opcional)</Text></label>
+                        <label htmlFor="descripcionText"><Texto variant="body">Cuéntanos más (Opcional)</Texto></label>
                         <textarea id="descripcionText" placeholder="Escribe una descripción..."></textarea>
                     </div>
 
                     <div className="input-group">
-                        <label><Text variant="body">Adjuntar imágenes (Opcional)</Text></label>
+                        <label><Texto variant="body">Adjuntar imágenes (Opcional)</Texto></label>
                         <div 
                             className="zona-carga" 
                             id="zonaCarga" 
@@ -173,7 +173,7 @@ export default function Solicitardevoluciones() {
                             {mostrarSubir && (
                                 <button type="button" className="btn-subir" id="btnSubir">Subir archivo</button>
                             )}
-                            <Text variant="body" id="archivoNombre" className="m-0">{nombreArchivo}</Text>
+                            <Texto variant="body" id="archivoNombre" className="m-0">{nombreArchivo}</Texto>
                             
                             <button 
                                 type="button" 
@@ -200,25 +200,25 @@ export default function Solicitardevoluciones() {
                                 onChange={manejarArchivoCambio}
                             />
                         </div>
-                        <Text variant="small">Formatos permitidos: JPG, PNG, PDF (Máx. 5MB)</Text>
+                        <Texto variant="small">Formatos permitidos: JPG, PNG, PDF (Máx. 5MB)</Texto>
                     </div>
 
                     <div className="input-group">
-                        <label><Text variant="body">Método de reembolso *</Text></label>
+                        <label><Texto variant="body">Método de reembolso *</Texto></label>
                         <div className="fila-reembolso">
                             <label className="opcion-tarjeta">
                                 <input type="radio" name="reembolso" defaultChecked />
-                                <Text variant="body" as="span">Reembolso a tarjeta original</Text>
+                                <Texto variant="body" as="span">Reembolso a tarjeta original</Texto>
                             </label>
                             <label className="opcion-tarjeta">
                                 <input type="radio" name="reembolso" />
-                                <Text variant="body" as="span">Crédito en tienda</Text>
+                                <Texto variant="body" as="span">Crédito en tienda</Texto>
                             </label>
                         </div>
                     </div>
 
                     <div className="input-group">
-                        <label htmlFor="direccionInput"><Text variant="body">Dirección de recogida *</Text></label>
+                        <label htmlFor="direccionInput"><Texto variant="body">Dirección de recogida *</Texto></label>
                         <input type="text" id="direccionInput" placeholder="Escribe tu dirección completa..." required />
                     </div>
 
@@ -236,16 +236,16 @@ export default function Solicitardevoluciones() {
                 <div className="modal-dialog modal-dialog-centered">
                     <div className="modal-content">
                         <div className="modal-header border-0">
-                            <Text variant="h3" className="modal-title" id="confirmarModalLabel">¿Confirmar devolución?</Text>
+                            <Texto variant="h3" className="modal-title" id="confirmarModalLabel">¿Confirmar devolución?</Texto>
                         </div>
                         <div className="modal-body">
-                            <Text variant="body">
+                            <Texto variant="body">
                                 Hemos recibido tu solicitud de devolución correctamente.<br /><br />
                                 Código de seguimiento: <strong>DEV-2026-12345</strong><br /><br />
                                 Nuestro equipo revisará la información proporcionada y te contactará en un plazo de 24 a 48 horas hábiles. También hemos enviado una confirmación a tu correo electrónico. 
                                 <br /><br />Gracias por confiar en Tres Corazones 💖<br /><br />
                                 <em>Estado actual: Solicitud recibida</em>
-                            </Text>
+                            </Texto>
                         </div>
                         <div className="modal-footer border-0">
                             <Link to="/inicio" className="btn btn-secondary text-decoration-none">Cerrar y volver al inicio</Link>
@@ -254,7 +254,7 @@ export default function Solicitardevoluciones() {
                 </div>
             </div>
 
-            <WhatsAppButton />
+            <Whatsapp />
             <Footer />
         </div>
     );
