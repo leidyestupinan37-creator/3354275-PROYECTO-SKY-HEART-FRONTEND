@@ -1,43 +1,58 @@
 import React, { useState, useEffect } from 'react';
-import '../styles/agendas.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import Navbar from "../componentes/Navbar";
 import Whatsapp from "../componentes/whatsapp";
 import Footer from "../componentes/Footer";
+import '../styles/agendas.css';
+
+import fondoAgendasImg from '../assets/fondo-de-pantalla-agendas.png';
+import agenda1Img from '../assets/agenda-1.jpeg';
+import agenda2Img from '../assets/agenda-2.jpeg';
+
+const CLAVE_CARRITO = 'carritoTresCorazones';
 
 function Agendas() {
   const [cartCount, setCartCount] = useState(0);
   const [buttonStates, setButtonStates] = useState({});
 
-  const CLAVE_CARRITO = 'carritoTresCorazones';
-
   const productos = [
-    { id: 2, nombre: "Agenda Gratitud", precio: 55000, agotado: true, imagen: "img/agenda 1.jpeg" },
-    { id: 3, nombre: "Agenda Devocional", precio: 55000, agotado: false, imagen: "img/agenda 2.jpeg" }
+    { id: '1', nombre: 'Agenda Gratitud', precio: 55000, agotado: true, imagen: agenda1Img },
+    { id: '2', nombre: 'Agenda Devocional', precio: 55000, agotado: false, imagen: agenda2Img },
   ];
-
-  useEffect(() => {
-    actualizarContador();
-  }, []);
 
   const actualizarContador = () => {
     const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+    const totalItems = carrito.reduce((sum, item) => sum + (parseInt(item.cantidad, 10) || 1), 0);
     setCartCount(totalItems);
   };
+
+  useEffect(() => {
+    actualizarContador();
+    window.addEventListener('storage', actualizarContador);
+    return () => window.removeEventListener('storage', actualizarContador);
+  }, []);
 
   const agregarAlCarrito = (id, nombre, precio, imagenSrc, agotado) => {
     if (agotado) return;
 
     let carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    const existe = carrito.find(item => item.id === id);
-    
+    const existe = carrito.find(item => String(item.id) === String(id));
+
     if (existe) {
-      existe.cantidad += 1;
+      existe.cantidad = (parseInt(existe.cantidad, 10) || 1) + 1;
     } else {
-      carrito.push({ id, nombre, precio: parseInt(precio, 10), imagen: imagenSrc, cantidad: 1 });
+      carrito.push({
+        id: String(id),
+        nombre,
+        precio: parseInt(precio, 10),
+        imagen: imagenSrc,
+        cantidad: 1
+      });
     }
 
     localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    window.dispatchEvent(new Event('storage'));
     actualizarContador();
 
     setButtonStates(prev => ({ ...prev, [id]: true }));
@@ -244,6 +259,11 @@ function Agendas() {
           background-color: var(--color-texto-suave) !important; 
         }
 
+        .tarjeta-original.agotado .btn-carrito-original {
+          background-color: #D9D4E0 !important;
+          cursor: not-allowed !important;
+        }
+
         @media (max-width: 992px) {
           .tarjeta-original {
             width: calc(33.333% - 20px);
@@ -271,7 +291,7 @@ function Agendas() {
         <h1>AGENDAS</h1>
         
         <div className="hero-bloque-imagen">
-            <img src="img/fondo de pantalla agendas.png" alt="Agenda" className="logo-central-original" />
+            <img src={fondoAgendasImg} alt="Agenda" className="logo-central-original" />
         </div>
 
         <div className="hero-texto">
@@ -283,28 +303,53 @@ function Agendas() {
       <main>
         <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
         <section className="grid-productos-boceto">
-          {productos.map(p => (
-            <div 
-              key={p.id} 
-              className={`tarjeta-original ${p.agotado ? 'agotado' : ''}`} 
-              data-id={p.id}
-            >
-              <div className="contenedor-img-original">
-                {p.agotado && <span className="badge-agotado">AGOTADO</span>}
-                <img src={p.imagen} alt={p.nombre} />
+          {productos.map(p => {
+            const tieneChulo = Boolean(buttonStates[p.id]);
+
+            return (
+              <div 
+                key={p.id} 
+                className={`tarjeta-original ${p.agotado ? 'agotado' : ''}`} 
+                data-id={p.id}
+              >
+                <div className="contenedor-img-original">
+                  {p.agotado && <span className="badge-agotado">AGOTADO</span>}
+                  <img src={p.imagen} alt={p.nombre} />
+                </div>
+                <h3>{p.nombre}</h3>
+                <div className="footer-tarjeta">
+                  <span className="precio-original">${p.precio.toLocaleString('es-CO')}</span>
+                  <button 
+                    type="button"
+                    disabled={p.agotado}
+                    aria-label={p.agotado ? `${p.nombre} agotado` : `Agregar ${p.nombre} al carrito`}
+                    className={`btn-carrito-original ${p.agotado ? '' : 'btn-agregar-carrito'} ${tieneChulo ? 'btn-carrito-exito' : ''}`}
+                    onClick={() => agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen, p.agotado)}
+                  >
+                    {p.agotado ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        <line x1="12" y1="8" x2="12" y2="14" />
+                        <polyline points="9 11 12 14 15 11" />
+                      </svg>
+                    ) : tieneChulo ? (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
               </div>
-              <h3>{p.nombre}</h3>
-              <div className="footer-tarjeta">
-                <span className="precio-original">${p.precio.toLocaleString()}</span>
-                <button 
-                  className={`btn-carrito-original ${p.agotado ? '' : 'btn-agregar-carrito'} ${buttonStates[p.id] ? 'btn-carrito-exito' : ''}`}
-                  onClick={() => agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen, p.agotado)}
-                >
-                  <i className={`fa-solid ${p.agotado ? 'fa-cart-arrow-down' : (buttonStates[p.id] ? 'fa-check' : 'fa-cart-shopping')}`}></i>
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
       </main>
 

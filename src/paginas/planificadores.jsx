@@ -6,6 +6,11 @@ import Tarjetas from "../componentes/tarjetas";
 import { Texto } from "../componentes/texto.jsx";
 import '../styles/planificadores.css';
 
+import planificadorHeroImg from '../assets/planificadora-1.jpeg';
+import planificador1Img from '../assets/planificadora-1.jpeg';
+import planificador2Img from '../assets/planificadora-2.jpeg';
+import planificador3Img from '../assets/planificadora-3.jpeg';
+
 const CLAVE_CARRITO = 'carritoTresCorazones';
 
 export default function Planificadores() {
@@ -25,7 +30,6 @@ export default function Planificadores() {
   };
 
   const agregarAlCarrito = (producto) => {
-    // Si el producto está agotado, bloqueamos la acción por completo
     if (producto.agotado) return;
 
     let carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
@@ -49,11 +53,9 @@ export default function Planificadores() {
 
     localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
     
-    // Sincronizamos con el navegador y actualizamos el contador global
     window.dispatchEvent(new Event('storage'));
     actualizarContador();
 
-    // Activamos el estado de éxito (el chulo) solo para esta tarjeta específica
     setBotonesExito(prev => ({ ...prev, [producto.id]: true }));
     setTimeout(() => {
       setBotonesExito(prev => ({ ...prev, [producto.id]: false }));
@@ -67,8 +69,8 @@ export default function Planificadores() {
       precio: 65000,
       precioNum: 65000,
       precioTexto: '$65.000',
-      imagen: '/img/planificadora 1.jpeg',
-      
+      imagen: planificador1Img,
+      agotado: false
     },
     {
       id: '2',
@@ -76,7 +78,7 @@ export default function Planificadores() {
       precio: 65000,
       precioNum: 65000,
       precioTexto: '$65.000',
-      imagen: '/img/planificadora 2.jpeg',
+      imagen: planificador2Img,
       agotado: false
     },
     {
@@ -85,7 +87,7 @@ export default function Planificadores() {
       precio: 65000,
       precioNum: 65000,
       precioTexto: '$65.000',
-      imagen: '/img/planificadora 3.jpeg',
+      imagen: planificador3Img,
       agotado: false
     }
   ];
@@ -110,17 +112,17 @@ export default function Planificadores() {
         
         <div style={{ 
           width: '100%', 
-          maxWidth: '450px', 
+          maxWidth: '500px', 
           aspectRatio: '1 / 1', 
           overflow: 'hidden', 
-          borderRadius: '14px', 
+          borderRadius: '0px', 
           boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
           marginBottom: '25px'
         }}>
           <img 
-            src="/img/planificadora 1.jpeg" 
+            src={planificadorHeroImg} 
             alt="Planificadores Tres Corazones" 
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} 
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '0px' }} 
           />
         </div>
 

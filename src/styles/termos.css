@@ -147,13 +147,105 @@ h1, h2, h3, h4, .badge-categoria-titulo, .tarjeta-original h3, p, span, a, butto
 /* ==========================================
     SECCIONES HERO
     ========================================== */
-.hero-boceto-container { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin: 0; gap: 0; }
-.hero-bloque-imagen-destacada img { max-width: 100%; height: 400px; width: 500px; object-fit: cover; border-radius: 0px; }
+.hero-boceto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    margin: 0;
+    gap: 0;
+}
+
+.hero-bloque-imagen-destacada {
+    border-radius: 0px !important;
+    overflow: hidden;
+}
+
+.hero-bloque-imagen-destacada img {
+    max-width: 100%;
+    height: 400px;
+    width: 500px;
+    object-fit: cover;
+    border-radius: 0px !important;
+}
+
+.hero-section,
+.hero-termos-cajitas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 36px 20px 24px;
+    width: 100%;
+}
+
+.hero-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-termos-cajitas h1,
+.hero-section h1 {
+    font-size: var(--h1-size);
+    font-weight: 700;
+    color: var(--color-primario);
+    margin-bottom: 20px;
+}
+
+.hero-termos-cajitas .hero-img-box,
+.hero-section .hero-img-box,
+.hero-section .hero-image-container {
+    width: 480px !important;
+    max-width: 92vw !important;
+    height: 480px !important;
+    overflow: hidden !important;
+    border-radius: 0px !important;
+    margin: 0 auto 24px auto !important;
+}
+
+.hero-termos-cajitas .hero-img-box img,
+.hero-section .hero-img-box img,
+.hero-section .hero-image-container img,
+.hero-section img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 0px !important;
+}
+
+.hero-termos-cajitas p,
+.hero-section p,
+.hero-section .hero-descripcion {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--color-texto-suave);
+    line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+    .hero-termos-cajitas .hero-img-box,
+    .hero-section .hero-img-box,
+    .hero-section .hero-image-container {
+        width: 360px !important;
+        max-width: 92vw !important;
+        height: 360px !important;
+    }
+}
 
 /* ==========================================
     GRID DE PRODUCTOS Y TARJETAS
     ========================================== */
-.grid-productos-boceto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto 60px auto; padding: 0 20px; }
+.grid-productos-boceto {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
 
 .tarjeta-original {
     background-color: #ffffff; 
@@ -163,10 +255,9 @@ h1, h2, h3, h4, .badge-categoria-titulo, .tarjeta-original h3, p, span, a, butto
     text-align: center;
     position: relative;
     border: 1px solid rgba(239, 234, 224, 0.4);
-    transition: box-shadow 0.3s ease; /* Transición suave de sombra solamente */
+    transition: box-shadow 0.3s ease;
 }
 
-/* El contenedor de la tarjeta se mantiene inmovil al hacer hover */
 .tarjeta-original:hover {
     transform: none !important;
     box-shadow: 0 12px 30px rgba(61, 51, 78, 0.1); 
@@ -178,8 +269,8 @@ h1, h2, h3, h4, .badge-categoria-titulo, .tarjeta-original h3, p, span, a, butto
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden; /* Mantiene el contenedor fijo mientras la imagen crece dentro */
-    border-radius: 0px;
+    overflow: hidden;
+    border-radius: 0px !important;
     margin-bottom: 5px;
 }
 
@@ -187,11 +278,10 @@ h1, h2, h3, h4, .badge-categoria-titulo, .tarjeta-original h3, p, span, a, butto
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    border-radius: 0px;
-    transition: transform 0.5s ease; /* Efecto de zoom suave sobre la imagen */
+    border-radius: 0px !important;
+    transition: transform 0.5s ease;
 }
 
-/* Aplicación del zoom solo a la imagen al pasar el mouse por la tarjeta */
 .tarjeta-original:hover .contenedor-img-original img {
     transform: scale(1.15);
 }
@@ -243,6 +333,23 @@ h1, h2, h3, h4, .badge-categoria-titulo, .tarjeta-original h3, p, span, a, butto
     z-index: 999;
 }
 
-.whatsapp-btn::before { content: ''; position: absolute; width: 100%; height: 100%; background-color: #25D366; border-radius: 0px; z-index: -1; }
-.whatsapp-btn::after { border-radius: 0px; }
-.footer { background-color: #b099df; color: white; text-align: center; padding: 20px 0; }
+.whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #25D366;
+    border-radius: 0px;
+    z-index: -1;
+}
+
+.whatsapp-btn::after {
+    border-radius: 0px;
+}
+
+.footer {
+    background-color: #b099df;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
