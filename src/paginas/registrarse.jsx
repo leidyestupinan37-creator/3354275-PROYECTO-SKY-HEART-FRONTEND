@@ -13,6 +13,8 @@ export default function Registrarse() {
     numeroDocumento: '',
     correo: '',
     celular: '',
+    barrio: '',
+    localidad: '',
     password: '',
     confirmPassword: '',
     aceptarTerminos: false,
@@ -59,6 +61,8 @@ export default function Registrarse() {
         numeroDocumento: formData.numeroDocumento.trim(),
         correo: formData.correo.trim(),
         celular: formData.celular.trim(),
+        barrio: formData.barrio.trim(),
+        localidad: formData.localidad.trim(),
         password: formData.password,
       };
 
@@ -225,6 +229,30 @@ export default function Registrarse() {
             onChange={handleChange}
             required
           />
+        </div>
+
+        <div className="row">
+          <div className="form-group">
+            <label>Barrio</label>
+            <input
+              type="text"
+              name="barrio"
+              placeholder="Tu barrio"
+              value={formData.barrio}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Localidad</label>
+            <input
+              type="text"
+              name="localidad"
+              placeholder="Tu localidad"
+              value={formData.localidad}
+              onChange={handleChange}
+            />
+          </div>
         </div>
 
         <div className="form-group">
