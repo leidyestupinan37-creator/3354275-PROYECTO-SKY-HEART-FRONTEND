@@ -1,87 +1,55 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { loginRequest } from '../api/auth';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [remember, setRemember] = useState(false);
     const [error, setError] = useState('');
-    
+    const [loading, setLoading] = useState(false);
+
+    const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+        setLoading(true);
 
-        // Credenciales únicas permitidas para el Administrador
-        const ADMIN_CORREO = "admin@trescorazones.com";
-        const ADMIN_PASSWORD = "123456";
+        try {
+            const data = await loginRequest({
+                user: email.trim(),
+                pass: password,
+            });
 
-        // 1. Validar si intentan entrar como Administrador
-        if (email.trim().toLowerCase() === ADMIN_CORREO) {
-            if (password === ADMIN_PASSWORD) {
-                const datosUsuario = {
-                    nombre: 'Administrador',
-                    email: email,
-                    rol: 'admin'
-                };
-                localStorage.setItem('usuarioLogueado', JSON.stringify(datosUsuario));
-
-                if (onLoginSuccess) {
-                    onLoginSuccess();
-                }
-                navigate('/');
-                window.location.reload(); 
-                return;
-            } else {
-                setError('Contraseña de administrador incorrecta.');
+            if (data?.habilitado === false) {
+                setError(
+                    data.bloqueadoHasta
+                        ? `Tu cuenta está bloqueada hasta ${data.bloqueadoHasta}.`
+                        : 'Tu cuenta se encuentra deshabilitada.'
+                );
                 return;
             }
-        }
 
-        // 2. Bloquear si un correo de administrador intenta entrar por la ruta de cliente
-        if (email.trim().toLowerCase().includes('admin@trescorazones')) {
-            setError('Este correo pertenece al administrador y debe usar las credenciales de administrador.');
-            return;
-        }
+            login(data);
 
-        // 3. Validar como CLIENTE:
-        // Revisamos si existe en la lista de registros guardados o permitimos el acceso directo si escribes un correo y contraseña válidos
-        const usuariosRegistrados = JSON.parse(localStorage.getItem('usuariosTresCorazones')) || [];
-        const clienteEncontrado = usuariosRegistrados.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase());
-
-        let nombreCliente = '';
-
-        if (clienteEncontrado) {
-            if (clienteEncontrado.password && clienteEncontrado.password !== password) {
-                setError('La contraseña es incorrecta.');
-                return;
+            if (onLoginSuccess) {
+                onLoginSuccess();
             }
-            nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
-        } else {
-            // Si el cliente no estaba guardado previamente en la lista, permitimos el acceso 
-            // tomando el nombre antes del '@' del correo para que puedas probar inmediatamente.
-            nombreCliente = email.split('@')[0];
-            
-            // Opcional: lo guardamos de una vez en la lista de registrados
-            const nuevoCliente = { email, password, nombre: nombreCliente };
-            usuariosRegistrados.push(nuevoCliente);
-            localStorage.setItem('usuariosTresCorazones', JSON.stringify(usuariosRegistrados));
-        }
 
-        // Guardamos la sesión activa del cliente
-        const datosUsuario = {
-            nombre: nombreCliente,
-            email: email,
-            rol: 'cliente'
-        };
-        localStorage.setItem('usuarioLogueado', JSON.stringify(datosUsuario));
-
-        if (onLoginSuccess) {
-            onLoginSuccess();
+            navigate('/');
+        } catch (err) {
+            const mensajeBackend =
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                (typeof err.response?.data === 'string' ? err.response.data : null) ||
+                'Credenciales incorrectas o error al iniciar sesión.';
+            setError(mensajeBackend);
+        } finally {
+            setLoading(false);
         }
-        navigate('/');
-        window.location.reload();
     };
 
     const handleLogoClick = () => {
@@ -293,14 +261,19 @@ export default function Login({ onLoginSuccess }) {
                     transition: all 0.3s ease;
                 }
 
-                .btn-login:hover {
+                .btn-login:hover:not(:disabled) {
                     transform: translateY(-2px);
                     box-shadow: 0 12px 22px rgba(162, 103, 105, 0.35);
                     opacity: 0.95;
                 }
 
-                .btn-login:active {
+                .btn-login:active:not(:disabled) {
                     transform: translateY(1px);
+                }
+
+                .btn-login:disabled {
+                    opacity: 0.7;
+                    cursor: not-allowed;
                 }
 
                 .footer-text {
@@ -326,7 +299,7 @@ export default function Login({ onLoginSuccess }) {
                     <div className="logo-container">
                         <img 
                             src="img/logo-removebg-preview.png" 
-                            alt="Logo Tres Corazones" 
+                            alt="LOGO" 
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />
@@ -345,9 +318,9 @@ export default function Login({ onLoginSuccess }) {
 
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
-                            <label htmlFor="email">Correo Electrónico</label>
+                            <label htmlFor="email">Correo Electrónico o Usuario</label>
                             <input 
-                                type="email" 
+                                type="text" 
                                 id="email" 
                                 placeholder="ejemplo@correo.com" 
                                 value={email}
@@ -380,7 +353,9 @@ export default function Login({ onLoginSuccess }) {
                             <Link to="/olvidarcontrasena">¿Olvidaste tu contraseña?</Link>
                         </div>
 
-                        <button type="submit" className="btn-login">Iniciar Sesión</button>
+                        <button type="submit" className="btn-login" disabled={loading}>
+                            {loading ? 'Ingresando...' : 'Iniciar Sesión'}
+                        </button>
                     </form>
 
                     <p className="footer-text">

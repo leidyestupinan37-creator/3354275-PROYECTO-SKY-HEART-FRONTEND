@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { registroClienteRequest } from '../api/auth';
+import { useAuth } from '../context/AuthContext';
 import '../styles/registrarse.css';
 
 export default function Registrarse() {
@@ -16,22 +18,71 @@ export default function Registrarse() {
     aceptarTerminos: false,
   });
 
+  const [error, setError] = useState('');
+  const [mensajeExito, setMensajeExito] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: type === 'checkbox' ? checked : value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    setMensajeExito('');
+
     if (formData.password !== formData.confirmPassword) {
-      alert('Las contraseñas no coinciden');
+      setError('Las contraseñas no coinciden.');
       return;
     }
-    console.log('Datos de registro:', formData);
-    alert('¡Registro enviado con éxito!');
+
+    if (!formData.aceptarTerminos) {
+      setError('Debes aceptar los términos y condiciones.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const payload = {
+        nombreCompleto: formData.nombreCompleto.trim(),
+        fechaNacimiento: formData.fechaNacimiento,
+        genero: formData.genero,
+        tipoDocumento: formData.tipoDocumento,
+        numeroDocumento: formData.numeroDocumento.trim(),
+        correo: formData.correo.trim(),
+        celular: formData.celular.trim(),
+        password: formData.password,
+      };
+
+      const data = await registroClienteRequest(payload);
+
+      if (data && (data.token || data.roles || data.user)) {
+        login(data);
+        navigate('/');
+      } else {
+        setMensajeExito('¡Cuenta creada con éxito! Ya puedes iniciar sesión.');
+        setTimeout(() => {
+          navigate('/login');
+        }, 1200);
+      }
+    } catch (err) {
+      const mensajeBackend =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.';
+      setError(mensajeBackend);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -46,6 +97,41 @@ export default function Registrarse() {
         <h1>Crear Cuenta</h1>
         <p>Únete a Tres Corazones y empieza tu experiencia.</p>
       </div>
+
+      {error && (
+        <div
+          className="error-alert"
+          style={{
+            backgroundColor: '#f8d7da',
+            color: '#721c24',
+            padding: '10px 14px',
+            borderRadius: '12px',
+            marginBottom: '16px',
+            fontSize: '13px',
+            textAlign: 'center',
+            border: '1px solid #f5c6cb',
+          }}
+        >
+          {error}
+        </div>
+      )}
+
+      {mensajeExito && (
+        <div
+          style={{
+            backgroundColor: '#d4edda',
+            color: '#155724',
+            padding: '10px 14px',
+            borderRadius: '12px',
+            marginBottom: '16px',
+            fontSize: '13px',
+            textAlign: 'center',
+            border: '1px solid #c3e6cb',
+          }}
+        >
+          {mensajeExito}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
@@ -176,8 +262,8 @@ export default function Registrarse() {
           <span>Acepto términos y condiciones</span>
         </div>
 
-        <button type="submit" className="btn">
-          Registrarse
+        <button type="submit" className="btn" disabled={loading}>
+          {loading ? 'Registrando...' : 'Registrarse'}
         </button>
       </form>
 
