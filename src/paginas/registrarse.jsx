@@ -42,6 +42,11 @@ export default function Registrarse() {
     setError('');
     setMensajeExito('');
 
+    if (formData.password.length < 6) {
+      setError('La contraseña debe tener al menos 6 caracteres.');
+      return;
+    }
+
     if (formData.password !== formData.confirmPassword) {
       setError('Las contraseñas no coinciden.');
       return;
@@ -290,7 +295,7 @@ export default function Registrarse() {
             <input
               type="password"
               name="password"
-              placeholder="Crea una contraseña"
+              placeholder="Crea una contraseña (mínimo 6 caracteres)"
               value={formData.password}
               onChange={handleChange}
               required
