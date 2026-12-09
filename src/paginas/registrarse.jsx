@@ -81,9 +81,9 @@ export default function Registrarse() {
       }
     } catch (err) {
       const mensajeBackend =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        (typeof err?.response?.data === 'string' ? err.response.data : null) ||
         'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.';
       setError(mensajeBackend);
     } finally {
@@ -127,59 +127,45 @@ export default function Registrarse() {
           </Link>
         </div>
 
-
         <div className="title">
           <h1>Crear Cuenta</h1>
           <p>Únete a Tres Corazones y empieza tu experiencia.</p>
-
-      {error && (
-        <div
-          className="error-alert"
-          style={{
-            backgroundColor: '#f8d7da',
-            color: '#721c24',
-            padding: '10px 14px',
-            borderRadius: '12px',
-            marginBottom: '16px',
-            fontSize: '13px',
-            textAlign: 'center',
-            border: '1px solid #f5c6cb',
-          }}
-        >
-          {error}
         </div>
-      )}
 
-      {mensajeExito && (
-        <div
-          style={{
-            backgroundColor: '#d4edda',
-            color: '#155724',
-            padding: '10px 14px',
-            borderRadius: '12px',
-            marginBottom: '16px',
-            fontSize: '13px',
-            textAlign: 'center',
-            border: '1px solid #c3e6cb',
-          }}
-        >
-          {mensajeExito}
-        </div>
-      )}
+        {error && (
+          <div
+            className="error-alert"
+            style={{
+              backgroundColor: '#f8d7da',
+              color: '#721c24',
+              padding: '10px 14px',
+              borderRadius: '12px',
+              marginBottom: '16px',
+              fontSize: '13px',
+              textAlign: 'center',
+              border: '1px solid #f5c6cb',
+            }}
+          >
+            {error}
+          </div>
+        )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Nombre Completo</label>
-          <input
-            type="text"
-            name="nombreCompleto"
-            placeholder="Tu nombre y apellido"
-            value={formData.nombreCompleto}
-            onChange={handleChange}
-            required
-          />
-
-        </div>
+        {mensajeExito && (
+          <div
+            style={{
+              backgroundColor: '#d4edda',
+              color: '#155724',
+              padding: '10px 14px',
+              borderRadius: '12px',
+              marginBottom: '16px',
+              fontSize: '13px',
+              textAlign: 'center',
+              border: '1px solid #c3e6cb',
+            }}
+          >
+            {mensajeExito}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -275,6 +261,30 @@ export default function Registrarse() {
             />
           </div>
 
+          <div className="row">
+            <div className="form-group">
+              <label>Barrio</label>
+              <input
+                type="text"
+                name="barrio"
+                placeholder="Tu barrio"
+                value={formData.barrio}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Localidad</label>
+              <input
+                type="text"
+                name="localidad"
+                placeholder="Tu localidad"
+                value={formData.localidad}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
           <div className="form-group">
             <label>Contraseña</label>
             <input
@@ -310,61 +320,14 @@ export default function Registrarse() {
             <span>Acepto términos y condiciones</span>
           </div>
 
-        <div className="row">
-          <div className="form-group">
-            <label>Barrio</label>
-            <input
-              type="text"
-              name="barrio"
-              placeholder="Tu barrio"
-              value={formData.barrio}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Localidad</label>
-            <input
-              type="text"
-              name="localidad"
-              placeholder="Tu localidad"
-              value={formData.localidad}
-              onChange={handleChange}
-            />
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label>Contraseña</label>
-          <input
-            type="password"
-            name="password"
-            placeholder="Crea una contraseña"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-
-          <button type="submit" className="btn">
-            Registrarse
+          <button type="submit" className="btn" disabled={loading}>
+            {loading ? 'Registrando...' : 'Registrarse'}
           </button>
         </form>
 
         <div className="login">
           ¿Ya tienes una cuenta? <Link to="/login">Inicia Sesión</Link>
         </div>
-
-
-        <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Registrando...' : 'Registrarse'}
-        </button>
-      </form>
-
-      <div className="login">
-        ¿Ya tienes una cuenta? <Link to="/login">Inicia Sesión</Link>
-
       </div>
     </>
   );
