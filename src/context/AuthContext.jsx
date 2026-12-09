@@ -8,6 +8,22 @@ export const AuthContext = createContext(null);
 
 const STORAGE_KEY = "user";
 
+const normalizarRoles = (data = {}) => {
+  const rolesRaw = Array.isArray(data.roles)
+    ? data.roles
+    : data.rol
+    ? [data.rol]
+    : [];
+
+  return rolesRaw
+    .map((r) =>
+      (typeof r === "string" ? r : r?.rol || r?.nombre || r?.authority || r?.role || "")
+        .trim()
+        .toUpperCase()
+    )
+    .filter(Boolean);
+};
+
 // ======================================================
 // PROVEEDOR DEL CONTEXTO
 // ======================================================
@@ -25,17 +41,18 @@ export const AuthProvider = ({ children }) => {
   // ======================================================
   // INICIAR SESIÓN
   // ======================================================
-  const login = (data) => {
+  const login = (data = {}) => {
+    const rolesNormalizados = normalizarRoles(data);
+
     const usuario = {
-      id: data.id,
-      user: data.user ?? data.email ?? "",
+      id: data.id ?? null,
+      usuarioId: data.usuarioId ?? null,
+      user: data.user ?? data.correoUsuario ?? data.email ?? "",
+      correoUsuario: data.correoUsuario ?? data.user ?? "",
       nombreCompleto: data.nombreCompleto ?? data.nombre ?? "",
-      roles: Array.isArray(data.roles)
-        ? data.roles
-        : data.rol
-        ? [data.rol]
-        : [],
-      token: data.token,
+      roles: rolesNormalizados,
+      token: data.token ?? null,
+      tipoToken: data.tipoToken ?? null,
     };
 
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(usuario));
@@ -54,14 +71,24 @@ export const AuthProvider = ({ children }) => {
   // VERIFICADORES DE ROLES DEL PROYECTO
   // ======================================================
   const tieneRol = (rol) => {
-    return user?.roles?.includes(rol) ?? false;
+    if (!rol || !Array.isArray(user?.roles)) return false;
+    const objetivo = String(rol).trim().toUpperCase();
+    return user.roles.includes(objetivo);
   };
 
-  const esAdmin = () => tieneRol("ROLE_ADMIN") || tieneRol("ADMIN");
+  const esAdmin = () =>
+    tieneRol("ROLE_ADMINISTRADOR") ||
+    tieneRol("ROLE_ADMIN") ||
+    tieneRol("ADMINISTRADOR") ||
+    tieneRol("ADMIN");
+
   const esBodega = () => tieneRol("ROLE_BODEGA") || tieneRol("BODEGA");
   const esDomiciliario = () =>
     tieneRol("ROLE_DOMICILIARIO") || tieneRol("DOMICILIARIO");
   const esCliente = () => tieneRol("ROLE_CLIENTE") || tieneRol("CLIENTE");
+
+  const rolPrincipal =
+    Array.isArray(user?.roles) && user.roles.length > 0 ? user.roles[0] : null;
 
   // ======================================================
   // VALORES COMPARTIDOS EN TODA LA APLICACIÓN
@@ -70,6 +97,8 @@ export const AuthProvider = ({ children }) => {
     <AuthContext.Provider
       value={{
         user,
+        roles: user?.roles ?? [],
+        rolPrincipal,
         login,
         logout,
         tieneRol,
@@ -78,7 +107,7 @@ export const AuthProvider = ({ children }) => {
         esDomiciliario,
         esCliente,
         token: user?.token ?? null,
-        isAuthenticated: Boolean(user?.token),
+        isAuthenticated: Boolean(user && (user.token || user.id || user.user)),
       }}
     >
       {children}

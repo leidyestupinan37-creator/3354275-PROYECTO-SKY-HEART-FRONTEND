@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import logoTresCorazones from '../assets/logo-removebg-preview.png';
 
 import { loginRequest } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
+
 
 
 export default function Login({ onLoginSuccess }) {
@@ -17,14 +18,28 @@ export default function Login({ onLoginSuccess }) {
     const { login } = useAuth();
     const navigate = useNavigate();
 
+    useEffect(() => {
+        try {
+            const guardado = localStorage.getItem(REMEMBER_USER_KEY);
+            if (guardado) {
+                setEmail(guardado);
+                setRemember(true);
+            }
+        } catch {
+            // Ignorar errores de almacenamiento
+        }
+    }, []);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setLoading(true);
 
+        const usuarioLimpio = email.trim();
+
         try {
             const data = await loginRequest({
-                user: email.trim(),
+                user: usuarioLimpio,
                 pass: password,
             });
 
@@ -38,15 +53,9 @@ export default function Login({ onLoginSuccess }) {
             }
 
 
-        // 3. Validar como CLIENTE:
-        const usuariosRegistrados = JSON.parse(localStorage.getItem('usuariosTresCorazones')) || [];
-        const clienteEncontrado = usuariosRegistrados.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase());
-
-            login(data);
-
 
             if (onLoginSuccess) {
-                onLoginSuccess();
+                onLoginSuccess(data, rutaDestino);
             }
             nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
         } else {
@@ -66,7 +75,7 @@ export default function Login({ onLoginSuccess }) {
 
 
 
-            navigate('/');
+            navigate(rutaDestino, { replace: true });
         } catch (err) {
             const mensajeBackend =
                 err.response?.data?.message ||
@@ -133,13 +142,13 @@ export default function Login({ onLoginSuccess }) {
                 }
 
                 .logo-container {
-                    margin-bottom: 15px;    
+                    margin-bottom: 15px;
                     perspective: 900px;
                 }
 
                 .logo-container img {
-                    max-width: 175px;      
-                    height: auto;      
+                    max-width: 175px;
+                    height: auto;
                     object-fit: contain;
                     animation: balanceoLogo 2s ease-in-out infinite alternate;
                     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
@@ -324,19 +333,12 @@ export default function Login({ onLoginSuccess }) {
             <div className="login-wrapper-container">
                 <div className="login-container">
                     <div className="logo-container">
-                        <img 
-
-                            src={logoTresCorazones} 
-                            alt="Logo Tres Corazones" 
-
-                            src="img/logo-removebg-preview.png" 
-                            alt="LOGO" 
 
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />
                     </div>
-                    
+
                     <div className="login-header">
                         <h2>INICIAR SESIÓN</h2>
                         <p>Qué alegría verte</p>
@@ -351,35 +353,35 @@ export default function Login({ onLoginSuccess }) {
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
                             <label htmlFor="email">Correo Electrónico o Usuario</label>
-                            <input 
-                                type="text" 
-                                id="email" 
-                                placeholder="ejemplo@correo.com" 
+                            <input
+                                type="text"
+                                id="email"
+                                placeholder="ejemplo@correo.com"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                required 
+                                required
                             />
                         </div>
 
                         <div className="input-group">
                             <label htmlFor="password">Contraseña</label>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                placeholder="••••••••" 
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="••••••••"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                required 
+                                required
                             />
                         </div>
 
                         <div className="remember-forget">
                             <label>
-                                <input 
-                                    type="checkbox" 
+                                <input
+                                    type="checkbox"
                                     checked={remember}
                                     onChange={(e) => setRemember(e.target.checked)}
-                                /> 
+                                />
                                 Recordarme
                             </label>
                             <Link to="/olvidarcontrasena">¿Olvidaste tu contraseña?</Link>

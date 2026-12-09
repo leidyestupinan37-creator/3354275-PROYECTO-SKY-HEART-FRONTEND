@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 import PaginaPrincipal from "../paginas/paginaprincipal.jsx";
 import Agendas from "../paginas/agendas.jsx";
@@ -21,6 +22,27 @@ import Termos from "../paginas/termos.jsx";
 import ToteBags from "../paginas/totebags.jsx";
 import Velas from "../paginas/velas.jsx";
 import CajitasEmociones from "../paginas/cajitasemociones.jsx";
+
+function RutaProtegida({ children, rolesPermitidos = [] }) {
+  const { isAuthenticated, roles = [] } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (rolesPermitidos.length > 0) {
+    const rolesUsuario = roles.map((r) => String(r).trim().toUpperCase());
+    const permitido = rolesPermitidos.some((rol) =>
+      rolesUsuario.includes(String(rol).trim().toUpperCase())
+    );
+
+    if (!permitido) {
+      return <Navigate to="/" replace />;
+    }
+  }
+
+  return children;
+}
 
 export default function AppRouter() {
   return (
@@ -47,6 +69,35 @@ export default function AppRouter() {
         <Route path="/totebags" element={<ToteBags />} />
         <Route path="/velas" element={<Velas />} />
         <Route path="/cajitasemociones" element={<CajitasEmociones />} />
+
+        {/* Descomenta y ajusta estas rutas cuando crees las vistas correspondientes:
+        <Route
+          path="/admin"
+          element={
+            <RutaProtegida rolesPermitidos={["ROLE_ADMINISTRADOR"]}>
+              <PanelAdmin />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/bodega"
+          element={
+            <RutaProtegida rolesPermitidos={["ROLE_BODEGA"]}>
+              <PanelBodega />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/domicilios"
+          element={
+            <RutaProtegida rolesPermitidos={["ROLE_DOMICILIARIO"]}>
+              <PanelDomicilios />
+            </RutaProtegida>
+          }
+        />
+        */}
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

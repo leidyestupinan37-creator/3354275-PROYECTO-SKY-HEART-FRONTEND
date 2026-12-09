@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import logoImg from '../assets/logo-removebg-preview.png';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 const obtenerCarritoTotal = () => {
     try {
@@ -13,78 +12,55 @@ const obtenerCarritoTotal = () => {
     }
 };
 
-const normalizarRol = (valorRol) => {
-    if (!valorRol) return 'cliente';
-    const limpio = String(valorRol).trim().toUpperCase().replace(/^ROLE_/, '');
-    if (['ADMIN', 'ADMI', 'ADMINISTRADOR'].includes(limpio)) {
-        return 'admin';
-    }
-    return 'cliente';
+const normalizarListaRoles = (fuenteRoles) => {
+    const arr = Array.isArray(fuenteRoles)
+        ? fuenteRoles
+        : fuenteRoles
+        ? [fuenteRoles]
+        : [];
+
+    return arr
+        .map((r) =>
+            (typeof r === 'string' ? r : r?.rol || r?.nombre || r?.authority || r?.role || '')
+                .trim()
+                .toUpperCase()
+        )
+        .filter(Boolean);
 };
 
-const resolverUsuario = (usuarioProp) => {
-    const usuarioGuardado = localStorage.getItem('usuarioLogueado');
-    if (usuarioGuardado) {
-        try {
-            const parsed = JSON.parse(usuarioGuardado);
+const resolverUsuarioFallback = () => {
+    try {
+        const rawSession = sessionStorage.getItem('user');
+        if (rawSession) {
+            const parsed = JSON.parse(rawSession);
             if (parsed && typeof parsed === 'object') {
-                const rawRol =
-                    parsed.rol ??
-                    parsed.role ??
-                    parsed.tipoUsuario ??
-                    parsed.authorities?.[0]?.authority ??
-                    parsed.authorities?.[0] ??
-                    'cliente';
                 return {
-                    nombre: parsed.nombre || parsed.nombreCompleto || parsed.username || 'Usuario',
-                    rol: normalizarRol(rawRol),
+                    nombre: parsed.nombreCompleto || parsed.nombre || parsed.user || parsed.correoUsuario || 'Usuario',
+                    roles: normalizarListaRoles(parsed.roles ?? parsed.rol ?? parsed.role),
                 };
             }
-            return { nombre: String(usuarioGuardado), rol: 'cliente' };
-        } catch {
-            return {
-                nombre: usuarioGuardado,
-                rol: normalizarRol(usuarioGuardado),
-            };
         }
+    } catch {
+        // Ignorar error de parseo
     }
-
-    const nombrePlano =
-        localStorage.getItem('nombreUsuario') ||
-        localStorage.getItem('usuario') ||
-        (typeof usuarioProp === 'string' && usuarioProp.trim() ? usuarioProp.trim() : null);
-
-    if (nombrePlano) {
-        return {
-            nombre: nombrePlano,
-            rol: normalizarRol(nombrePlano),
-        };
-    }
-
-    if (usuarioProp && typeof usuarioProp === 'object') {
-        const rawRol = usuarioProp.rol ?? usuarioProp.role ?? 'cliente';
-        return {
-            nombre: usuarioProp.nombre || usuarioProp.username || 'Usuario',
-            rol: normalizarRol(rawRol),
-        };
-    }
-
     return null;
 };
 
 export default function Navbar({ usuario: usuarioProp }) {
     const [cartCount, setCartCount] = useState(0);
     const [menuActive, setMenuActive] = useState(false);
-    const [usuario, setUsuario] = useState(null);
+    const [usuarioFallback, setUsuarioFallback] = useState(null);
 
     const navRef = useRef(null);
     const navigate = useNavigate();
     const location = useLocation();
 
+    const auth = useAuth();
+
     useEffect(() => {
         const sincronizarEstado = () => {
             setCartCount(obtenerCarritoTotal());
-            setUsuario(resolverUsuario(usuarioProp));
+            setUsuarioFallback(resolverUsuarioFallback());
         };
 
         sincronizarEstado();
@@ -95,60 +71,7 @@ export default function Navbar({ usuario: usuarioProp }) {
             window.removeEventListener('storage', sincronizarEstado);
             clearInterval(interval);
         };
-    }, [usuarioProp]);
-
-    // Consulta opcional al backend cuando hay token para mantener rol y datos al día
-    useEffect(() => {
-        const token =
-            localStorage.getItem('tokenTresCorazones') ||
-            localStorage.getItem('token') ||
-            (() => {
-                try {
-                    const u = JSON.parse(localStorage.getItem('usuarioLogueado') || 'null');
-                    return u?.token || u?.accessToken || null;
-                } catch {
-                    return null;
-                }
-            })();
-
-        if (!token) return;
-
-        let cancelado = false;
-        fetch(`${API_BASE_URL}/api/auth/me`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                'Content-Type': 'application/json',
-            },
-        })
-            .then((res) => (res.ok ? res.json() : null))
-            .then((data) => {
-                if (cancelado || !data) return;
-                const payload = data.usuario || data.data || data;
-                const usuarioActualizado = {
-                    nombre: payload.nombre || payload.nombreCompleto || payload.username || 'Usuario',
-                    rol: normalizarRol(
-                        payload.rol ?? payload.role ?? payload.tipoUsuario ?? 'cliente'
-                    ),
-                };
-                setUsuario(usuarioActualizado);
-                try {
-                    const previo = JSON.parse(localStorage.getItem('usuarioLogueado') || '{}');
-                    localStorage.setItem(
-                        'usuarioLogueado',
-                        JSON.stringify({ ...previo, ...payload, rol: usuarioActualizado.rol })
-                    );
-                } catch {
-                    // Ignora errores de escritura en localStorage
-                }
-            })
-            .catch(() => {
-                // Mantiene sesión local si el endpoint aún no está disponible
-            });
-
-        return () => {
-            cancelado = true;
-        };
-    }, [location.pathname]);
+    }, [usuarioProp, auth.user, location.pathname]);
 
     useEffect(() => {
         setMenuActive(false);
@@ -179,12 +102,16 @@ export default function Navbar({ usuario: usuarioProp }) {
     }, [menuActive]);
 
     const cerrarSesion = () => {
+        if (typeof auth.logout === 'function') {
+            auth.logout();
+        }
+        sessionStorage.removeItem('user');
         localStorage.removeItem('usuarioLogueado');
         localStorage.removeItem('nombreUsuario');
         localStorage.removeItem('usuario');
         localStorage.removeItem('tokenTresCorazones');
         localStorage.removeItem('token');
-        setUsuario(null);
+        setUsuarioFallback(null);
         setMenuActive(false);
         navigate('/');
     };
@@ -199,8 +126,47 @@ export default function Navbar({ usuario: usuarioProp }) {
         navigate('/');
     };
 
-    const esAdmin = usuario?.rol === 'admin';
-    const esCliente = Boolean(usuario) && !esAdmin;
+    const usuarioActivo =
+        auth.user ||
+        usuarioFallback ||
+        (usuarioProp && typeof usuarioProp === 'object'
+            ? {
+                  nombre: usuarioProp.nombreCompleto || usuarioProp.nombre || usuarioProp.username || 'Usuario',
+                  roles: normalizarListaRoles(usuarioProp.roles ?? usuarioProp.rol ?? usuarioProp.role),
+              }
+            : null);
+
+    const rolesActivos = normalizarListaRoles(
+        auth.roles?.length ? auth.roles : usuarioActivo?.roles
+    );
+
+    const esAdmin =
+        typeof auth.esAdmin === 'function'
+            ? auth.esAdmin() || rolesActivos.includes('ROLE_ADMINISTRADOR') || rolesActivos.includes('ROLE_ADMIN')
+            : rolesActivos.includes('ROLE_ADMINISTRADOR') || rolesActivos.includes('ROLE_ADMIN');
+
+    const esBodega =
+        !esAdmin &&
+        (typeof auth.esBodega === 'function'
+            ? auth.esBodega() || rolesActivos.includes('ROLE_BODEGA')
+            : rolesActivos.includes('ROLE_BODEGA'));
+
+    const esDomiciliario =
+        !esAdmin &&
+        !esBodega &&
+        (typeof auth.esDomiciliario === 'function'
+            ? auth.esDomiciliario() || rolesActivos.includes('ROLE_DOMICILIARIO')
+            : rolesActivos.includes('ROLE_DOMICILIARIO'));
+
+    const esCliente =
+        Boolean(usuarioActivo) && !esAdmin && !esBodega && !esDomiciliario;
+
+    const nombreMostrar =
+        usuarioActivo?.nombreCompleto ||
+        usuarioActivo?.nombre ||
+        usuarioActivo?.user ||
+        usuarioActivo?.correoUsuario ||
+        'Usuario';
 
     return (
         <>
@@ -394,7 +360,6 @@ export default function Navbar({ usuario: usuarioProp }) {
                     zIndex: 9999,
                 }}
             >
-                {/* Logo y Nombre */}
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                     <Link
                         to="/"
@@ -426,7 +391,7 @@ export default function Navbar({ usuario: usuarioProp }) {
                     </Link>
                 </div>
 
-                {/* Acciones de la derecha: Carrito y Menú de 3 líneas */}
+
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <Link
                         to="/carrito"
@@ -456,108 +421,126 @@ export default function Navbar({ usuario: usuarioProp }) {
                     </button>
                 </div>
 
-                {/* Menú desplegable lateral con lógica por rol y backend */}
                 <nav className={`nav-menu ${menuActive ? 'active' : ''}`} style={{ zIndex: 10000 }}>
-                    <Link
-                        to="/"
-                        onClick={irAlInicio}
-                        className={location.pathname === '/' ? 'active' : ''}
-                    >
-                        Inicio
-                    </Link>
-                    <Link
-                        to="/promociones"
-                        onClick={cerrarMenu}
-                        className={location.pathname === '/promociones' ? 'active' : ''}
-                    >
-                        Promociones
-                    </Link>
-                    <Link
-                        to="/sobrenosotros"
-                        onClick={cerrarMenu}
-                        className={location.pathname === '/sobrenosotros' ? 'active' : ''}
-                    >
-                        Sobre Nosotros
-                    </Link>
+                    {!esAdmin && (
+                        <>
+                            <Link
+                                to="/"
+                                onClick={irAlInicio}
+                                className={location.pathname === '/' ? 'active' : ''}
+                            >
+                                Inicio
+                            </Link>
+                            <Link
+                                to="/promociones"
+                                onClick={cerrarMenu}
+                                className={location.pathname === '/promociones' ? 'active' : ''}
+                            >
+                                Promociones
+                            </Link>
+                            <Link
+                                to="/sobrenosotros"
+                                onClick={cerrarMenu}
+                                className={location.pathname === '/sobrenosotros' ? 'active' : ''}
+                            >
+                                Sobre Nosotros
+                            </Link>
+                        </>
+                    )}
 
-                    {/* Opciones exclusivas de CLIENTE */}
                     {esCliente && (
+                        <>
+                            <Link
+                                to="/mispedidos"
+                                onClick={cerrarMenu}
+                                className={location.pathname === '/mispedidos' ? 'active' : ''}
+                            >
+                                Mis Pedidos
+                            </Link>
+                            <Link
+                                to="/seguimientopedidos"
+                                onClick={cerrarMenu}
+                                className={location.pathname === '/seguimientopedidos' ? 'active' : ''}
+                            >
+                                Seguimiento de Pedidos
+                            </Link>
+                            <Link
+                                to="/solicitardevoluciones"
+                                onClick={cerrarMenu}
+                                className={location.pathname === '/solicitardevoluciones' ? 'active' : ''}
+                            >
+                                Solicitar Devoluciones
+                            </Link>
+                        </>
+                    )}
+
+                    {!esAdmin && (
                         <Link
-                            to="/mispedidos"
+                            to="/contacto"
                             onClick={cerrarMenu}
-                            className={location.pathname === '/mispedidos' ? 'active' : ''}
+                            className={location.pathname === '/contacto' ? 'active' : ''}
                         >
-                            Mis Pedidos
+                            Contacto
                         </Link>
                     )}
 
-                    <Link
-                        to="/contacto"
-                        onClick={cerrarMenu}
-                        className={location.pathname === '/contacto' ? 'active' : ''}
-                    >
-                        Contacto
-                    </Link>
-
                     <hr className="menu-divider" />
 
-                    {usuario ? (
+                    {usuarioActivo ? (
                         <>
-                            {esAdmin ? (
-                                <>
-                                    <div
-                                        style={{
-                                            padding: '10px 14px',
-                                            color: '#28a745',
-                                            fontWeight: 'bold',
-                                            fontSize: '0.95rem',
-                                            textTransform: 'uppercase',
-                                        }}
-                                    >
-                                        HOLA {usuario.nombre || 'ADMI'}
-                                    </div>
+                            <div
+                                style={{
+                                    padding: '10px 14px',
+                                    color: esAdmin ? '#28a745' : '#6D6875',
+                                    fontWeight: 'bold',
+                                    fontSize: '0.95rem',
+                                    textTransform: 'uppercase',
+                                }}
+                            >
+                                HOLA {nombreMostrar}
+                            </div>
 
-                                    <Link
-                                        to="/gestionarUsuarios"
-                                        onClick={cerrarMenu}
-                                        className={location.pathname === '/gestionarUsuarios' ? 'active' : ''}
-                                        style={{
-                                            display: 'block',
-                                            padding: '12px 18px',
-                                            margin: '6px 4px',
-                                            backgroundColor: '#b59ddb',
-                                            borderRadius: '25px',
-                                            color: '#FFFFFF',
-                                            textDecoration: 'none',
-                                            fontWeight: '600',
-                                            fontSize: '0.92rem',
-                                            textAlign: 'center',
-                                            boxShadow: '0 4px 15px rgba(181, 157, 219, 0.4)',
-                                        }}
-                                    >
-                                        ⚙️ Panel de Administración
-                                    </Link>
-
-                                    <Link
-                                        to="/registrarse"
-                                        onClick={cerrarMenu}
-                                        className="menu-btn-register"
-                                    >
-                                        Registrarse
-                                    </Link>
-                                </>
-                            ) : (
-                                <div
+                            {esAdmin && (
+                                <Link
+                                    to="/admin"
+                                    onClick={cerrarMenu}
+                                    className={location.pathname === '/admin' ? 'active' : ''}
                                     style={{
-                                        padding: '10px 14px',
-                                        color: '#6D6875',
-                                        fontWeight: 'bold',
-                                        fontSize: '0.95rem',
-                                        textTransform: 'uppercase',
+                                        display: 'block',
+                                        padding: '12px 18px',
+                                        margin: '6px 4px',
+                                        backgroundColor: '#b59ddb',
+                                        borderRadius: '25px',
+                                        color: '#FFFFFF',
+                                        textDecoration: 'none',
+                                        fontWeight: '600',
+                                        fontSize: '0.92rem',
+                                        textAlign: 'center',
+                                        boxShadow: '0 4px 15px rgba(181, 157, 219, 0.4)',
                                     }}
                                 >
-                                    HOLA {usuario.nombre}
-                                </div>
+                                    ⚙️ Panel de Administración
+                                </Link>
+                            )}
+
+                            {esBodega && (
+                                <Link
+                                    to="/bodega"
+                                    onClick={cerrarMenu}
+                                    className={location.pathname === '/bodega' ? 'active' : ''}
+                                >
+                                    📦 Bodega e Inventario
+                                </Link>
+                            )}
+
+                            {esDomiciliario && (
+                                <Link
+                                    to="/domicilios"
+                                    onClick={cerrarMenu}
+                                    className={location.pathname === '/domicilios' ? 'active' : ''}
+                                >
+                                    🛵 Entregas y Domicilios
+                                </Link>
                             )}
 
                             <button
