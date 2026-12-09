@@ -1,7 +1,27 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginRequest } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
+
+const REMEMBER_USER_KEY = 'skyheart_remembered_user';
+
+const obtenerRutaPorRoles = (roles = []) => {
+    const lista = Array.isArray(roles)
+        ? roles.map((r) =>
+              (typeof r === 'string' ? r : r?.rol || r?.nombre || r?.authority || '')
+                  .trim()
+                  .toUpperCase()
+          )
+        : [];
+
+    // Activa estas rutas cuando las agregues en AppRouter.jsx:
+    // if (lista.includes('ROLE_ADMINISTRADOR') || lista.includes('ROLE_ADMIN')) return '/admin';
+    // if (lista.includes('ROLE_BODEGA')) return '/bodega';
+    // if (lista.includes('ROLE_DOMICILIARIO')) return '/domicilios';
+
+    void lista;
+    return '/';
+};
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -13,14 +33,28 @@ export default function Login({ onLoginSuccess }) {
     const { login } = useAuth();
     const navigate = useNavigate();
 
+    useEffect(() => {
+        try {
+            const guardado = localStorage.getItem(REMEMBER_USER_KEY);
+            if (guardado) {
+                setEmail(guardado);
+                setRemember(true);
+            }
+        } catch {
+            // Ignorar errores de almacenamiento
+        }
+    }, []);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setLoading(true);
 
+        const usuarioLimpio = email.trim();
+
         try {
             const data = await loginRequest({
-                user: email.trim(),
+                user: usuarioLimpio,
                 pass: password,
             });
 
@@ -33,13 +67,25 @@ export default function Login({ onLoginSuccess }) {
                 return;
             }
 
-            login(data);
-
-            if (onLoginSuccess) {
-                onLoginSuccess();
+            try {
+                if (remember) {
+                    localStorage.setItem(REMEMBER_USER_KEY, usuarioLimpio);
+                } else {
+                    localStorage.removeItem(REMEMBER_USER_KEY);
+                }
+            } catch {
+                // Ignorar errores de almacenamiento
             }
 
-            navigate('/');
+            login(data);
+
+            const rutaDestino = obtenerRutaPorRoles(data?.roles);
+
+            if (onLoginSuccess) {
+                onLoginSuccess(data, rutaDestino);
+            }
+
+            navigate(rutaDestino, { replace: true });
         } catch (err) {
             const mensajeBackend =
                 err.response?.data?.message ||
@@ -106,13 +152,13 @@ export default function Login({ onLoginSuccess }) {
                 }
 
                 .logo-container {
-                    margin-bottom: 15px;    
+                    margin-bottom: 15px;
                     perspective: 900px;
                 }
 
                 .logo-container img {
-                    max-width: 175px;      
-                    height: auto;      
+                    max-width: 175px;
+                    height: auto;
                     object-fit: contain;
                     animation: balanceoLogo 2s ease-in-out infinite alternate;
                     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
@@ -297,14 +343,14 @@ export default function Login({ onLoginSuccess }) {
             <div className="login-wrapper-container">
                 <div className="login-container">
                     <div className="logo-container">
-                        <img 
-                            src="img/logo-removebg-preview.png" 
-                            alt="LOGO" 
+                        <img
+                            src="img/logo-removebg-preview.png"
+                            alt="LOGO"
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />
                     </div>
-                    
+
                     <div className="login-header">
                         <h2>INICIAR SESIÓN</h2>
                         <p>Qué alegría verte</p>
@@ -319,35 +365,35 @@ export default function Login({ onLoginSuccess }) {
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
                             <label htmlFor="email">Correo Electrónico o Usuario</label>
-                            <input 
-                                type="text" 
-                                id="email" 
-                                placeholder="ejemplo@correo.com" 
+                            <input
+                                type="text"
+                                id="email"
+                                placeholder="ejemplo@correo.com"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                required 
+                                required
                             />
                         </div>
 
                         <div className="input-group">
                             <label htmlFor="password">Contraseña</label>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                placeholder="••••••••" 
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="••••••••"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                required 
+                                required
                             />
                         </div>
 
                         <div className="remember-forget">
                             <label>
-                                <input 
-                                    type="checkbox" 
+                                <input
+                                    type="checkbox"
                                     checked={remember}
                                     onChange={(e) => setRemember(e.target.checked)}
-                                /> 
+                                />
                                 Recordarme
                             </label>
                             <Link to="/olvidarcontrasena">¿Olvidaste tu contraseña?</Link>

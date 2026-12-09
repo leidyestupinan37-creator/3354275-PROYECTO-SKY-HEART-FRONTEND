@@ -1,104 +1,37 @@
-import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { loginUsuario } from "../services/authService";
-import "../styles/login.css";
 
-const RUTAS_POR_ROL = {
-  ROLE_ADMIN: "/admin",
-  ROLE_BODEGA: "/bodega",
-  ROLE_DOMICILIARIO: "/domiciliarios",
-  ROLE_CLIENTE: "/",
+const normalizarRol = (rol) => {
+  if (!rol) return "";
+  if (typeof rol === "string") return rol.trim().toUpperCase();
+  return String(rol?.rol || rol?.nombre || rol?.authority || rol?.role || "")
+    .trim()
+    .toUpperCase();
 };
 
-export default function Login() {
-  const navigate = useNavigate();
-  const { user, login } = useAuth();
+export default function ProtectedRoute({
+  children,
+  allowedRoles = [],
+  redirectTo = "/",
+}) {
+  const { isAuthenticated, roles = [] } = useAuth();
 
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
 
-  const redirigirPorRol = (usuario) => {
-    const roles = usuario?.roles || [];
-    const rolPrincipal = Array.isArray(roles) ? roles[0] : roles;
-    const destino = RUTAS_POR_ROL[rolPrincipal] || "/";
-    navigate(destino, { replace: true });
-  };
+  if (Array.isArray(allowedRoles) && allowedRoles.length > 0) {
+    const permitidos = allowedRoles.map(normalizarRol).filter(Boolean);
+    const rolesUsuario = (Array.isArray(roles) ? roles : [])
+      .map(normalizarRol)
+      .filter(Boolean);
 
-  useEffect(() => {
-    if (user) {
-      redirigirPorRol(user);
+    const autorizado = permitidos.some((rol) => rolesUsuario.includes(rol));
+
+    if (!autorizado) {
+      return <Navigate to={redirectTo} replace />;
     }
-  }, [user]);
+  }
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    try {
-      const respuesta = await loginUsuario(formData);
-      login(respuesta);
-      redirigirPorRol(respuesta);
-    } catch (err) {
-      setError(err?.message || "No se pudo iniciar sesión. Revisa tus datos.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="login-container">
-      <form className="login-form" onSubmit={handleSubmit}>
-        <h2>Iniciar sesión</h2>
-
-        {error && <p className="login-error">{error}</p>}
-
-        <div className="form-group">
-          <label htmlFor="username">Usuario o correo</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            value={formData.username}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="password">Contraseña</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Ingresando..." : "Ingresar"}
-        </button>
-
-        <div className="login-links">
-          <Link to="/olvidar-contrasena">¿Olvidaste tu contraseña?</Link>
-          <Link to="/registrarse">Crear cuenta</Link>
-        </div>
-      </form>
-    </div>
-  );
+  return children;
 }
