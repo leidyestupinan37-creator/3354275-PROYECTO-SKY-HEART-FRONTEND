@@ -6,7 +6,29 @@ import logoTresCorazones from '../assets/logo-removebg-preview.png';
 import { loginRequest } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
 
+const REMEMBER_USER_KEY = 'skyheart_remember_user';
 
+const obtenerRutaPorRoles = (usuario) => {
+    const rolesRaw = usuario?.roles || usuario?.rol || usuario?.role || [];
+    const lista = (Array.isArray(rolesRaw) ? rolesRaw : [rolesRaw])
+        .map((r) =>
+            (typeof r === 'string' ? r : r?.rol || r?.nombre || r?.authority || r?.role || '')
+                .trim()
+                .toUpperCase()
+        )
+        .filter(Boolean);
+
+    if (lista.includes('ROLE_ADMINISTRADOR') || lista.includes('ROLE_ADMIN')) {
+        return '/admin';
+    }
+    if (lista.includes('ROLE_BODEGA')) {
+        return '/bodega';
+    }
+    if (lista.includes('ROLE_DOMICILIARIO')) {
+        return '/domiciliarios';
+    }
+    return '/';
+};
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -52,35 +74,30 @@ export default function Login({ onLoginSuccess }) {
                 return;
             }
 
+            try {
+                if (remember) {
+                    localStorage.setItem(REMEMBER_USER_KEY, usuarioLimpio);
+                } else {
+                    localStorage.removeItem(REMEMBER_USER_KEY);
+                }
+            } catch {
+                // Ignorar errores de almacenamiento
+            }
 
+            login(data);
+
+            const rutaDestino = obtenerRutaPorRoles(data);
 
             if (onLoginSuccess) {
                 onLoginSuccess(data, rutaDestino);
             }
-            nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
-        } else {
-            nombreCliente = email.split('@')[0];
-            
-            const nuevoCliente = { email, password, nombre: nombreCliente };
-            usuariosRegistrados.push(nuevoCliente);
-            localStorage.setItem('usuariosTresCorazones', JSON.stringify(usuariosRegistrados));
-        }
-
-        const datosUsuario = {
-            nombre: nombreCliente,
-            email: email,
-            rol: 'cliente'
-        };
-        localStorage.setItem('usuarioLogueado', JSON.stringify(datosUsuario));
-
-
 
             navigate(rutaDestino, { replace: true });
         } catch (err) {
             const mensajeBackend =
-                err.response?.data?.message ||
-                err.response?.data?.error ||
-                (typeof err.response?.data === 'string' ? err.response.data : null) ||
+                err?.response?.data?.message ||
+                err?.response?.data?.error ||
+                (typeof err?.response?.data === 'string' ? err.response.data : null) ||
                 'Credenciales incorrectas o error al iniciar sesión.';
             setError(mensajeBackend);
         } finally {
@@ -93,8 +110,20 @@ export default function Login({ onLoginSuccess }) {
     };
 
     return (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', width: '100vw', margin: 0, padding: 0 }}>
-            <style dangerouslySetInnerHTML={{ __html: `
+        <div
+            style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minHeight: '100vh',
+                width: '100vw',
+                margin: 0,
+                padding: 0,
+            }}
+        >
+            <style
+                dangerouslySetInnerHTML={{
+                    __html: `
                 :root {
                     --bg-crema: #FFF4E8;
                     --rosa-algodon: #F7D6E0;
@@ -328,12 +357,16 @@ export default function Login({ onLoginSuccess }) {
                 .footer-text a:hover {
                     text-decoration: underline;
                 }
-            `}} />
+            `,
+                }}
+            />
 
             <div className="login-wrapper-container">
                 <div className="login-container">
                     <div className="logo-container">
-
+                        <img
+                            src={logoTresCorazones}
+                            alt="LOGO"
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />
@@ -344,11 +377,7 @@ export default function Login({ onLoginSuccess }) {
                         <p>Qué alegría verte</p>
                     </div>
 
-                    {error && (
-                        <div className="error-alert">
-                            {error}
-                        </div>
-                    )}
+                    {error && <div className="error-alert">{error}</div>}
 
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
