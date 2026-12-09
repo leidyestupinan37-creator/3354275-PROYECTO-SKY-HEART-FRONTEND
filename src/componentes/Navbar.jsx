@@ -210,108 +210,93 @@ export default function Navbar({ usuario: usuarioProp }) {
                     padding: 0 !important;
                 }
 
-                @keyframes brilloPurpleCarrito {
-                    0% {
-                        box-shadow: 0 0 8px rgba(155, 93, 229, 0.35), 0 0 14px rgba(155, 93, 229, 0.18);
-                    }
-                    50% {
-                        box-shadow: 0 0 14px rgba(155, 93, 229, 0.7), 0 0 22px rgba(155, 93, 229, 0.35);
-                    }
-                    100% {
-                        box-shadow: 0 0 8px rgba(155, 93, 229, 0.35), 0 0 14px rgba(155, 93, 229, 0.18);
-                    }
-                }
-
                 .navbar-cart-link {
                     display: inline-flex;
                     align-items: center;
                     gap: 8px;
                     text-decoration: none;
-                    color: #3D334E;
-                    font-family: 'Poppins', sans-serif;
-                    font-size: 0.94rem;
+                    color: #2d2836 !important;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 0.98rem;
                     font-weight: 500;
-                    padding: 7px 14px;
-                    border-radius: 999px;
-                    background-color: #fbf9fe;
-                    border: 1px solid rgba(155, 93, 229, 0.32);
-                    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+                    padding: 6px 4px;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    transition: color 0.2s ease;
                 }
 
-                .navbar-cart-link:hover {
-                    background-color: #f5effe;
-                    border-color: rgba(155, 93, 229, 0.75);
-                    transform: translateY(-1px);
-                    box-shadow: 0 0 12px rgba(155, 93, 229, 0.45);
+                .navbar-cart-link span {
+                    color: #2d2836 !important;
                 }
 
-                .navbar-cart-link.con-productos {
-                    background-color: #f5effe;
-                    border-color: rgba(155, 93, 229, 0.8);
-                    animation: brilloPurpleCarrito 2.4s infinite ease-in-out;
+                .navbar-cart-link:hover,
+                .navbar-cart-link:hover span {
+                    color: #111111 !important;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                }
+
+                .navbar-cart-link.con-productos,
+                .navbar-cart-link.con-productos span {
+                    color: #2d2836 !important;
+                    font-weight: 600;
                 }
 
                 .navbar-cart-svg {
-                    width: 19px;
-                    height: 19px;
-                    color: #8E44AD;
+                    width: 21px;
+                    height: 21px;
+                    color: #2d2836 !important;
                     flex-shrink: 0;
-                    transition: transform 0.25s ease, filter 0.25s ease;
+                    transition: color 0.2s ease;
                 }
 
-                .navbar-cart-link:hover .navbar-cart-svg,
-                .navbar-cart-link.con-productos .navbar-cart-svg {
-                    color: #9B5DE5;
-                    transform: scale(1.06);
-                    filter: drop-shadow(0 0 5px rgba(155, 93, 229, 0.55));
+                .navbar-cart-link:hover .navbar-cart-svg {
+                    color: #111111 !important;
                 }
 
                 .navbar-burger-btn {
-                    background-color: #fbf9fe;
-                    border: 1px solid rgba(155, 93, 229, 0.38);
-                    border-radius: 10px;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    border-radius: 0;
                     cursor: pointer;
                     display: inline-flex;
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
-                    gap: 4.5px;
-                    width: 44px;
-                    height: 38px;
+                    gap: 5px;
+                    width: 36px;
+                    height: 36px;
                     padding: 0;
-                    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+                    transition: opacity 0.2s ease;
                     z-index: 10001;
                 }
 
-                .navbar-burger-btn:hover {
-                    background-color: #f5effe;
-                    border-color: #9B5DE5;
-                    transform: translateY(-1px);
-                    box-shadow: 0 4px 14px rgba(155, 93, 229, 0.28);
-                }
-
+                .navbar-burger-btn:hover,
                 .navbar-burger-btn.abierto {
-                    background-color: #f1e8fe;
-                    border-color: #9B5DE5;
-                    box-shadow: 0 4px 16px rgba(155, 93, 229, 0.35);
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
                 }
 
                 .burger-line {
-                    width: 19px;
-                    height: 1.8px;
-                    border-radius: 999px;
-                    background-color: #3D334E;
-                    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.25s ease, width 0.25s ease;
+                    width: 22px;
+                    height: 2.5px;
+                    border-radius: 2px;
+                    background-color: #2d2836;
+                    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease, width 0.2s ease;
                     transform-origin: center;
                 }
 
                 .navbar-burger-btn:hover .burger-line {
-                    background-color: #8E44AD;
+                    background-color: #111111;
                 }
 
                 .navbar-burger-btn.abierto .burger-line:nth-child(1) {
-                    transform: translateY(6.3px) rotate(45deg);
-                    background-color: #8E44AD;
+                    transform: translateY(7.5px) rotate(45deg);
+                    background-color: #2d2836;
                 }
 
                 .navbar-burger-btn.abierto .burger-line:nth-child(2) {
@@ -320,8 +305,8 @@ export default function Navbar({ usuario: usuarioProp }) {
                 }
 
                 .navbar-burger-btn.abierto .burger-line:nth-child(3) {
-                    transform: translateY(-6.3px) rotate(-45deg);
-                    background-color: #8E44AD;
+                    transform: translateY(-7.5px) rotate(-45deg);
+                    background-color: #2d2836;
                 }
 
                 .nav-menu {
@@ -441,7 +426,7 @@ export default function Navbar({ usuario: usuarioProp }) {
                     </Link>
                 </div>
 
-                {/* Acciones de la derecha: Carrito púrpura y Menú de 3 líneas */}
+                {/* Acciones de la derecha: Carrito y Menú de 3 líneas */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <Link
                         to="/carrito"
@@ -450,16 +435,10 @@ export default function Navbar({ usuario: usuarioProp }) {
                         <svg
                             className="navbar-cart-svg"
                             viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                            fill="currentColor"
                             aria-hidden="true"
                         >
-                            <circle cx="9" cy="21" r="1.5" fill="currentColor" />
-                            <circle cx="18" cy="21" r="1.5" fill="currentColor" />
-                            <path d="M2.5 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 1.9-1.4L23 7H6.2" />
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 21.06 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z" />
                         </svg>
                         <span>{cartCount > 0 ? '¡Lleno!' : 'Vacío'}</span>
                     </Link>

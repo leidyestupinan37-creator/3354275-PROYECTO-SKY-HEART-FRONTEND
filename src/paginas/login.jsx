@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+
+import logoTresCorazones from '../assets/logo-removebg-preview.png';
+
 import { loginRequest } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
+
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -33,11 +37,34 @@ export default function Login({ onLoginSuccess }) {
                 return;
             }
 
+
+        // 3. Validar como CLIENTE:
+        const usuariosRegistrados = JSON.parse(localStorage.getItem('usuariosTresCorazones')) || [];
+        const clienteEncontrado = usuariosRegistrados.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase());
+
             login(data);
+
 
             if (onLoginSuccess) {
                 onLoginSuccess();
             }
+            nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
+        } else {
+            nombreCliente = email.split('@')[0];
+            
+            const nuevoCliente = { email, password, nombre: nombreCliente };
+            usuariosRegistrados.push(nuevoCliente);
+            localStorage.setItem('usuariosTresCorazones', JSON.stringify(usuariosRegistrados));
+        }
+
+        const datosUsuario = {
+            nombre: nombreCliente,
+            email: email,
+            rol: 'cliente'
+        };
+        localStorage.setItem('usuarioLogueado', JSON.stringify(datosUsuario));
+
+
 
             navigate('/');
         } catch (err) {
@@ -298,8 +325,13 @@ export default function Login({ onLoginSuccess }) {
                 <div className="login-container">
                     <div className="logo-container">
                         <img 
+
+                            src={logoTresCorazones} 
+                            alt="Logo Tres Corazones" 
+
                             src="img/logo-removebg-preview.png" 
                             alt="LOGO" 
+
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />

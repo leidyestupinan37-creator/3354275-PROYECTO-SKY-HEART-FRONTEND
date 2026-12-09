@@ -6,14 +6,19 @@ import { Texto } from "../componentes/texto.jsx";
 import Tarjetas from "../componentes/tarjetas";
 import '../styles/Mugs.css';
 
+import mugHeroImg from '../assets/musg-imagen-recreativa.jpeg';
+import mugTransparenteImg from '../assets/mugs-transparente.jpeg';
+import mugRosadoImg from '../assets/mugs-rosado.jpeg';
+import mugAzulImg from '../assets/mugs-azul.jpeg';
+
 export default function Mugs() {
   const [contadorCarrito, setContadorCarrito] = useState(0);
   const [botonesExito, setBotonesExito] = useState({});
 
   const productos = [
-    { id: 1, nombre: 'Mug Amparo', precioTexto: '$35.000', precioNum: 35000, imagen: '/img/mugs transparente.jpeg', cantidad: 1 },
-    { id: 2, nombre: 'Mug Promesa', precioTexto: '$35.000', precioNum: 35000, imagen: '/img/mugs rosado.jpeg', cantidad: 1 },
-    { id: 3, nombre: 'Mug Linaje', precioTexto: '$35.000', precioNum: 35000, imagen: '/img/mugs azul.jpeg', cantidad: 1 }
+    { id: 1, nombre: 'Mug Amparo', precioTexto: '$35.000', precioNum: 35000, imagen: mugTransparenteImg, img: mugTransparenteImg, cantidad: 1 },
+    { id: 2, nombre: 'Mug Promesa', precioTexto: '$35.000', precioNum: 35000, imagen: mugRosadoImg, img: mugRosadoImg, cantidad: 1 },
+    { id: 3, nombre: 'Mug Linaje', precioTexto: '$35.000', precioNum: 35000, imagen: mugAzulImg, img: mugAzulImg, cantidad: 1 }
   ];
 
   useEffect(() => {
@@ -29,8 +34,6 @@ export default function Mugs() {
 
   const agregarAlCarrito = (producto) => {
     let carrito = JSON.parse(localStorage.getItem('carritoTresCorazones')) || [];
-    
-    // Normalizamos el ID para asegurar coincidencia exacta
     const productoIdStr = String(producto.id);
 
     let productoItem = { 
@@ -51,11 +54,9 @@ export default function Mugs() {
     
     localStorage.setItem('carritoTresCorazones', JSON.stringify(carrito));
     
-    // Sincronizamos con el navegador y actualizamos el contador global del navbar
     window.dispatchEvent(new Event('storage'));
     setContadorCarrito(carrito.reduce((s, i) => s + parseInt(i.cantidad || 1, 10), 0));
 
-    // Activamos el estado de éxito (el chulo) para este producto específico por 1.5 segundos
     setBotonesExito(prev => ({ ...prev, [producto.id]: true }));
     setTimeout(() => {
       setBotonesExito(prev => ({ ...prev, [producto.id]: false }));
@@ -78,16 +79,16 @@ export default function Mugs() {
           MUGS
         </h1>
         
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '22px' }}>
           <img 
-            src="/img/musg imagen recreativa.jpeg" 
+            src={mugHeroImg} 
             alt="Tres Corazones Mugs" 
             style={{ 
-              maxWidth: '450px', 
+              maxWidth: '520px', 
               width: '100%', 
-              height: '350px', 
+              height: '400px', 
               objectFit: 'cover', 
-              borderRadius: '36px',
+              borderRadius: '0px',
               boxShadow: '0 8px 24px rgba(61, 51, 78, 0.05)'
             }} 
           />
