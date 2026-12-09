@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../styles/olvidarcontraseña.css';
 
-
+const API_URL = 'http://localhost:4000/api/auth';
 
 export default function OlvidarContrasena() {
   const navigate = useNavigate();
@@ -157,39 +157,128 @@ export default function OlvidarContrasena() {
   };
 
   return (
-
+    <div className="recuperar-container">
+      <div className="recuperar-card">
+        {mensaje.texto && (
+          <div className={`mensaje ${mensaje.tipo}`}>
+            {mensaje.texto}
           </div>
+        )}
 
-          {seccionActual === 'verificar' && (
-            <div id="seccion-verificar">
-              <div className="title">
-                <h2>¿Olvidaste tu contraseña?</h2>
-                <p>Recupera el acceso a tu cuenta en pocos pasos.</p>
+        {seccionActual === 'verificar' && (
+          <div id="seccion-verificar">
+            <div className="title">
+              <h2>¿Olvidaste tu contraseña?</h2>
+              <p>Recupera el acceso a tu cuenta en pocos pasos.</p>
+            </div>
+
+            <form onSubmit={validarCodigo}>
+              <div className="form-group">
+                <label>Correo electrónico registrado :</label>
+                <input
+                  type="email"
+                  placeholder="ejemplo@correo.com"
+                  value={correo}
+                  onChange={(e) => setCorreo(e.target.value)}
+                  required
+                />
               </div>
 
-              <form onSubmit={validarCodigo}>
-                <div className="form-group">
-                  <label>Correo electrónico registrado :</label>
-                  <input type="email" placeholder="ejemplo@correo.com" required />
-                </div>
+              <button
+                type="button"
+                className="btn-action"
+                onClick={enviarCodigo}
+                disabled={enviando}
+              >
+                {enviando ? 'Enviando...' : 'Enviar Código'}
+              </button>
 
-                <button type="button" className="btn-action">Enviar Código</button>
+              <div className="form-group">
+                <label>Código de verificación :</label>
+                <input
+                  type="text"
+                  placeholder="Ingresa el código recibido"
+                  value={codigoIngresado}
+                  onChange={(e) => setCodigoIngresado(e.target.value)}
+                  required
+                />
+              </div>
 
-                <div className="form-group">
-                  <label>Código de verificación :</label>
-                  <input type="text" placeholder="Ingresa el código recibido" required />
-                </div>
+              <button type="submit" className="btn" disabled={verificando}>
+                {verificando ? 'Verificando...' : 'Entrar'}
+              </button>
+            </form>
 
-                <button type="submit" className="btn">Entrar</button>
-              </form>
+            <div className="extra-links">
+              <Link to="/login">Volver al inicio de sesión</Link>
+              <Link to="/registro">REGISTRARME</Link>
             </div>
-          )}
-
-
           </div>
+        )}
 
-        </div>
+        {seccionActual === 'restablecer' && (
+          <div id="seccion-restablecer">
+            <div className="title">
+              <h2>Nueva contraseña</h2>
+              <p>Escribe y confirma tu nueva contraseña.</p>
+            </div>
+
+            <form onSubmit={guardarNuevaPassword}>
+              <div className="form-group">
+                <label>Nueva contraseña :</label>
+                <div className="password-wrapper">
+                  <input
+                    type={tipoNuevaPass}
+                    placeholder="Mínimo 6 caracteres"
+                    value={nuevaPass}
+                    onChange={(e) => setNuevaPass(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="toggle-pass"
+                    onClick={() =>
+                      mostrarOcultar(tipoNuevaPass, setTipoNuevaPass, setLineaNuevaVisible)
+                    }
+                  >
+                    {lineaNuevaVisible ? 'Mostrar' : 'Ocultar'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Confirmar contraseña :</label>
+                <div className="password-wrapper">
+                  <input
+                    type={tipoConfirmarPass}
+                    placeholder="Repite la contraseña"
+                    value={confirmarPass}
+                    onChange={(e) => setConfirmarPass(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="toggle-pass"
+                    onClick={() =>
+                      mostrarOcultar(
+                        tipoConfirmarPass,
+                        setTipoConfirmarPass,
+                        setLineaConfirmarVisible
+                      )
+                    }
+                  >
+                    {lineaConfirmarVisible ? 'Mostrar' : 'Ocultar'}
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" className="btn" disabled={guardando}>
+                {guardando ? 'Guardando...' : 'Guardar contraseña'}
+              </button>
+            </form>
+          </div>
+        )}
       </div>
-    </>
+    </div>
   );
 }
