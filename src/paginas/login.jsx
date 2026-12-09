@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import logoTresCorazones from '../assets/logo-removebg-preview.png';
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -46,7 +47,6 @@ export default function Login({ onLoginSuccess }) {
         }
 
         // 3. Validar como CLIENTE:
-        // Revisamos si existe en la lista de registros guardados o permitimos el acceso directo si escribes un correo y contraseña válidos
         const usuariosRegistrados = JSON.parse(localStorage.getItem('usuariosTresCorazones')) || [];
         const clienteEncontrado = usuariosRegistrados.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase());
 
@@ -59,17 +59,13 @@ export default function Login({ onLoginSuccess }) {
             }
             nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
         } else {
-            // Si el cliente no estaba guardado previamente en la lista, permitimos el acceso 
-            // tomando el nombre antes del '@' del correo para que puedas probar inmediatamente.
             nombreCliente = email.split('@')[0];
             
-            // Opcional: lo guardamos de una vez en la lista de registrados
             const nuevoCliente = { email, password, nombre: nombreCliente };
             usuariosRegistrados.push(nuevoCliente);
             localStorage.setItem('usuariosTresCorazones', JSON.stringify(usuariosRegistrados));
         }
 
-        // Guardamos la sesión activa del cliente
         const datosUsuario = {
             nombre: nombreCliente,
             email: email,
@@ -325,7 +321,7 @@ export default function Login({ onLoginSuccess }) {
                 <div className="login-container">
                     <div className="logo-container">
                         <img 
-                            src="img/logo-removebg-preview.png" 
+                            src={logoTresCorazones} 
                             alt="Logo Tres Corazones" 
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
