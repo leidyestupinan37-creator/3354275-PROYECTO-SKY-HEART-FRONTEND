@@ -113,13 +113,17 @@ h3,
     color: #6E5A5F;
 }
 
-
-
 /* RESPONSIVE */
 @media (max-width: 768px) {
+    .hero-container,
     .about-grid,
     .maps-grid {
         grid-template-columns: 1fr;
+    }
+
+    .hero-container {
+        padding: 0 20px;
+        gap: 24px;
     }
 
     .section-title {

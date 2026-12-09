@@ -7,33 +7,43 @@ import Footer from "../componentes/Footer";
 import ImagenHeroUniforme from '../componentes/imagenes';
 import '../styles/termos.css';
 
+import termoAzulImg from '../assets/termo-azul.jpeg';
+import termoBeishImg from '../assets/termo-beish.jpeg';
+import termoBlancoConLetrasImg from '../assets/termo-blanco-con-letras.jpeg';
+import termoBlancoImg from '../assets/termo-blanco.jpeg';
+import termoGrisImg from '../assets/termo-gris.jpeg';
+
+const CLAVE_CARRITO = 'carritoTresCorazones';
+
 export default function Termos() {
     const [cartCount, setCartCount] = useState(0);
     const [successButtons, setSuccessButtons] = useState({});
 
+    const actualizarBadge = () => {
+        const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+        const totalItems = carrito.reduce((sum, item) => sum + (parseInt(item.cantidad, 10) || 1), 0);
+        setCartCount(totalItems);
+    };
+
     useEffect(() => {
-        const actualizarBadge = () => {
-            const carrito = JSON.parse(localStorage.getItem('carritoTresCorazones')) || [];
-            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
-            setCartCount(totalItems);
-        };
         actualizarBadge();
+        window.addEventListener('storage', actualizarBadge);
+        return () => window.removeEventListener('storage', actualizarBadge);
     }, []);
 
     const agregarAlCarrito = (producto, id) => {
-        let carrito = JSON.parse(localStorage.getItem('carritoTresCorazones')) || [];
-        const existe = carrito.find((item) => item.id === producto.id);
+        let carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+        const existe = carrito.find((item) => String(item.id) === String(producto.id));
 
         if (existe) {
-            existe.cantidad += 1;
+            existe.cantidad = (parseInt(existe.cantidad, 10) || 1) + 1;
         } else {
             carrito.push(producto);
         }
 
-        localStorage.setItem('carritoTresCorazones', JSON.stringify(carrito));
-        
-        const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
-        setCartCount(totalItems);
+        localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        window.dispatchEvent(new Event('storage'));
+        actualizarBadge();
 
         setSuccessButtons(prev => ({ ...prev, [id]: true }));
         setTimeout(() => {
@@ -232,7 +242,7 @@ export default function Termos() {
             <section className="hero-boceto-container">
                 <h1>Termos</h1>
                 
-                <ImagenHeroUniforme src="img/termo azul.jpeg" alt="Termo Azul Destacado" />
+                <ImagenHeroUniforme src={termoAzulImg} alt="Termo Azul Destacado" />
 
                 <div className="hero-texto">
                     <p>Nuestros termos han sido creados pensando en esos momentos de pausa necesarios en tu rutina. No solo están diseñados para conservar la temperatura ideal de tu café o bebida favorita, sino para acompañarte como un recordatorio constante de tu fe.</p>
@@ -244,37 +254,53 @@ export default function Termos() {
                 <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
                 <section className="grid-productos-boceto">
                     {[
-                        { id: '1', nombre: 'Termo beish', titulo: 'Termo Dulce Refugio', precio: 50000, precioTxt: '$50.000', img: 'img/termo beish.jpeg' },
-                        { id: '2', nombre: 'Termo blanco con letras', titulo: 'Termo Triunfo de la Fe', precio: 35000, precioTxt: '$35.000', img: 'img/termo blanco con letras.jpeg' },
-                        { id: '3', nombre: 'Mug Linaje', titulo: 'Termo Linaje de Promesa', precio: 50000, precioTxt: '$50.000', img: 'img/termo blanco.jpeg' },
-                        { id: '4', nombre: 'Mug Gracia', titulo: 'Termo Gracia Eterna', precio: 50000, precioTxt: '$50.000', img: 'img/termo azul.jpeg' },
-                        { id: '5', nombre: 'Mug Devoción', titulo: 'Termo Tres Corazones', precio: 50000, precioTxt: '$50.000', img: 'img/termo gris.jpeg' }
-                    ].map(item => (
-                        <div
-                            key={item.id}
-                            className="tarjeta-original"
-                            data-id={item.id}
-                            data-nombre={item.nombre}
-                            data-precio={item.precio}
-                        >
-                            <div className="contenedor-img-original">
-                                <img src={item.img} alt={item.titulo} />
+                        { id: '1', nombre: 'Termo beish', titulo: 'Termo Dulce Refugio', precio: 50000, precioTxt: '$50.000', img: termoBeishImg },
+                        { id: '2', nombre: 'Termo blanco con letras', titulo: 'Termo Triunfo de la Fe', precio: 35000, precioTxt: '$35.000', img: termoBlancoConLetrasImg },
+                        { id: '3', nombre: 'Mug Linaje', titulo: 'Termo Linaje de Promesa', precio: 50000, precioTxt: '$50.000', img: termoBlancoImg },
+                        { id: '4', nombre: 'Mug Gracia', titulo: 'Termo Gracia Eterna', precio: 50000, precioTxt: '$50.000', img: termoAzulImg },
+                        { id: '5', nombre: 'Mug Devoción', titulo: 'Termo Tres Corazones', precio: 50000, precioTxt: '$50.000', img: termoGrisImg }
+                    ].map(item => {
+                        const tieneChulo = Boolean(successButtons[item.id]);
+
+                        return (
+                            <div
+                                key={item.id}
+                                className="tarjeta-original"
+                                data-id={item.id}
+                                data-nombre={item.nombre}
+                                data-precio={item.precio}
+                            >
+                                <div className="contenedor-img-original">
+                                    <img src={item.img} alt={item.titulo} />
+                                </div>
+                                <h3>{item.titulo}</h3>
+                                <div className="footer-tarjeta">
+                                    <span className="precio-original">{item.precioTxt}</span>
+                                    <button 
+                                        type="button"
+                                        aria-label={`Agregar ${item.titulo} al carrito`}
+                                        className={`btn-carrito-original btn-agregar-carrito ${tieneChulo ? 'btn-carrito-exito' : ''}`}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            agregarAlCarrito({ id: item.id, nombre: item.nombre, precio: item.precio, imagen: item.img, cantidad: 1 }, item.id);
+                                        }}
+                                    >
+                                        {tieneChulo ? (
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <circle cx="9" cy="21" r="1" />
+                                                <circle cx="20" cy="21" r="1" />
+                                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
                             </div>
-                            <h3>{item.titulo}</h3>
-                            <div className="footer-tarjeta">
-                                <span className="precio-original">{item.precioTxt}</span>
-                                <button 
-                                    className={`btn-carrito-original btn-agregar-carrito ${successButtons[item.id] ? 'btn-carrito-exito' : ''}`}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        agregarAlCarrito({ id: item.id, nombre: item.nombre, precio: item.precio, imagen: item.img, cantidad: 1 }, item.id);
-                                    }}
-                                >
-                                    <i className={successButtons[item.id] ? "fa-solid fa-check" : "fa-solid fa-cart-shopping"}></i>
-                                </button>
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </section>
             </main>
 

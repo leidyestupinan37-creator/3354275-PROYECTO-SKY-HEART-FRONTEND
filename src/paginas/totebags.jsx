@@ -5,41 +5,50 @@ import Footer from "../componentes/Footer";
 import { Texto } from "../componentes/texto.jsx";
 import ImagenHeroUniforme from "../componentes/imagenes";
 
+import toteBag1Img from "../assets/tote-bags-1.jpeg";
+import toteBag2Img from "../assets/tote-bags-2.jpeg";
+import toteBag3Img from "../assets/tote-bags-3.jpeg";
+import toteBag4Img from "../assets/tote-bags-4.jpeg";
+import toteBag5Img from "../assets/tote-bags-5.jpeg";
+
+const CLAVE_CARRITO = 'carritoTresCorazones';
+
 export default function ToteBags() {
     const [cartCount, setCartCount] = useState(0);
     const [buttonStates, setButtonStates] = useState({});
 
-    const CLAVE_CARRITO = 'carritoTresCorazones';
-
     const productos = [
-        { id: 1, nombre: "Totebag Sueños Bonitos", precio: 40000, imagen: "img/tote bags 1.jpeg", agotado: true },
-        { id: 2, nombre: "Totebag Alma Libre", precio: 40000, imagen: "img/tote bags 2.jpeg" },
-        { id: 3, nombre: "Totebag Mi Refugio", precio: 40000, imagen: "img/tote bags 3.jpeg" },
-        { id: 4, nombre: "Totebag Abrazo al Alma", precio: 40000, imagen: "img/tote bags 4.jpeg" },
-        { id: 5, nombre: "Totebag Sonríe", precio: 40000, imagen: "img/tote bags 5.jpeg" }
+        { id: 1, nombre: "Totebag Sueños Bonitos", precio: 40000, imagen: toteBag1Img, agotado: true },
+        { id: 2, nombre: "Totebag Alma Libre", precio: 40000, imagen: toteBag2Img },
+        { id: 3, nombre: "Totebag Mi Refugio", precio: 40000, imagen: toteBag3Img },
+        { id: 4, nombre: "Totebag Abrazo al Alma", precio: 40000, imagen: toteBag4Img },
+        { id: 5, nombre: "Totebag Sonríe", precio: 40000, imagen: toteBag5Img }
     ];
-
-    useEffect(() => {
-        actualizarContador();
-    }, []);
 
     const actualizarContador = () => {
         const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-        const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+        const totalItems = carrito.reduce((sum, item) => sum + (parseInt(item.cantidad, 10) || 1), 0);
         setCartCount(totalItems);
     };
 
+    useEffect(() => {
+        actualizarContador();
+        window.addEventListener('storage', actualizarContador);
+        return () => window.removeEventListener('storage', actualizarContador);
+    }, []);
+
     const agregarAlCarrito = (id, nombre, precio, imagenSrc) => {
         let carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-        const existe = carrito.find(item => item.id === id);
+        const existe = carrito.find(item => String(item.id) === String(id));
         
         if (existe) {
-            existe.cantidad += 1;
+            existe.cantidad = (parseInt(existe.cantidad, 10) || 1) + 1;
         } else {
-            carrito.push({ id, nombre, precio: parseInt(precio, 10), imagen: imagenSrc, cantidad: 1 });
+            carrito.push({ id: String(id), nombre, precio: parseInt(precio, 10), imagen: imagenSrc, cantidad: 1 });
         }
 
         localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        window.dispatchEvent(new Event('storage'));
         actualizarContador();
 
         setButtonStates(prev => ({ ...prev, [id]: true }));
@@ -106,7 +115,12 @@ export default function ToteBags() {
                     max-width: 500px; 
                     margin: 0 auto 25px auto; 
                     border: none;
+                    border-radius: 0px;
                     background-color: transparent;
+                }
+
+                .hero-bloque-imagen img {
+                    border-radius: 0px;
                 }
 
                 .hero-texto { 
@@ -147,7 +161,7 @@ export default function ToteBags() {
 
                 .tarjeta-original { 
                     background-color: #ffffff; 
-                    border-radius: 25px; 
+                    border-radius: 0px; 
                     padding: 25px; 
                     width: calc(25% - 23px); 
                     min-width: 250px; 
@@ -165,7 +179,7 @@ export default function ToteBags() {
 
                 .contenedor-img-original { 
                     background-color: var(--color-fondo); 
-                    border-radius: 20px; 
+                    border-radius: 0px; 
                     height: 240px; 
                     display: flex; 
                     align-items: center; 
@@ -180,6 +194,7 @@ export default function ToteBags() {
                     width: 100%; 
                     height: 100%; 
                     object-fit: cover; 
+                    border-radius: 0px;
                     transition: transform 0.4s ease; 
                 }
 
@@ -215,7 +230,7 @@ export default function ToteBags() {
                     border: none; 
                     width: 42px; 
                     height: 42px; 
-                    border-radius: 14px; 
+                    border-radius: 0px; 
                     color: #ffffff; 
                     cursor: pointer; 
                     display: flex; 
@@ -234,7 +249,7 @@ export default function ToteBags() {
                     color: white; 
                     padding: 6px 14px; 
                     font-size: 0.8rem; 
-                    border-radius: 20px; 
+                    border-radius: 0px; 
                     z-index: 2; 
                     font-weight: 600; 
                 }
@@ -269,18 +284,18 @@ export default function ToteBags() {
             `}</style>
 
             {/* COMPONENTE NAVBAR */}
-            <Navbar/>
+            <Navbar cartCount={cartCount} />
 
             {/* SECCIÓN HERO */}
             <section className="hero-boceto-container">
                 <h1>TOTE BAGS</h1>
                 
                 <div className="hero-bloque-imagen">
-                    <ImagenHeroUniforme src="img/tote bags 1.jpeg" alt="Tote Bags Destacada" />
+                    <ImagenHeroUniforme src={toteBag1Img} alt="Tote Bags Destacada" />
                 </div>
 
                 <div className="hero-texto">
-                    <Text>Lleva tu fe contigo a donde vayas. Nuestra totebag combina estilo, comodidad e inspiración para acompañarte en cada momento de tu día.</Text>
+                    <Texto>Lleva tu fe contigo a donde vayas. Nuestra totebag combina estilo, comodidad e inspiración para acompañarte en cada momento de tu día.</Texto>
                 </div>
             </section>
 
@@ -288,28 +303,44 @@ export default function ToteBags() {
             <main>
                 <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
                 <section className="grid-productos-boceto">
-                    {productos.map(p => (
-                        <div 
-                            key={p.id} 
-                            className={`tarjeta-original ${p.agotado ? 'agotado' : ''}`}
-                        >
-                            <div className="contenedor-img-original">
-                                {p.agotado && <span className="badge-agotado">AGOTADO</span>}
-                                <img src={p.imagen} alt={p.nombre} />
+                    {productos.map(p => {
+                        const tieneChulo = Boolean(buttonStates[p.id]);
+
+                        return (
+                            <div 
+                                key={p.id} 
+                                className={`tarjeta-original ${p.agotado ? 'agotado' : ''}`}
+                            >
+                                <div className="contenedor-img-original">
+                                    {p.agotado && <span className="badge-agotado">AGOTADO</span>}
+                                    <img src={p.imagen} alt={p.nombre} />
+                                </div>
+                                <h3>{p.nombre}</h3>
+                                <div className="footer-tarjeta">
+                                    <span className="precio-original">${p.precio.toLocaleString('es-CO')}</span>
+                                    <button 
+                                        type="button"
+                                        aria-label={p.agotado ? `${p.nombre} agotado` : `Agregar ${p.nombre} al carrito`}
+                                        className={`btn-carrito-original ${tieneChulo ? 'btn-carrito-exito' : ''}`}
+                                        onClick={() => !p.agotado && agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen)}
+                                        disabled={p.agotado}
+                                    >
+                                        {tieneChulo ? (
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <circle cx="9" cy="21" r="1" />
+                                                <circle cx="20" cy="21" r="1" />
+                                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
                             </div>
-                            <h3>{p.nombre}</h3>
-                            <div className="footer-tarjeta">
-                                <span className="precio-original">${p.precio.toLocaleString()}</span>
-                                <button 
-                                    className={`btn-carrito-original ${buttonStates[p.id] ? 'btn-carrito-exito' : ''}`}
-                                    onClick={() => !p.agotado && agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen)}
-                                    disabled={p.agotado}
-                                >
-                                    <i className={`fa-solid ${buttonStates[p.id] ? 'fa-check' : 'fa-cart-shopping'}`}></i>
-                                </button>
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </section>
             </main>
 

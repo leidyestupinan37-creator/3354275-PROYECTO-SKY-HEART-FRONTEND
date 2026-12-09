@@ -1,106 +1,262 @@
-/* --- Estilos Generales --- */
-body, html {
-    font-family: 'Poppins', sans-serif;
-    background-color: #F4EFE6; /* Color de fondo base */
+/* ==========================================
+    CONFIGURACIÓN GENERAL Y TIPOGRAFÍA
+    ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --color-fondo: #F4EFE6;
+    --color-primario: #3D334E;
+    --color-lila: #B29FE4;
+    --color-texto-suave: #7E738F;
+    --color-dorado: #CBB387;
+    --h1-size: 3.5rem;
+    --h2-size: 2.6rem;
+    --h3-size: 1.2rem;
+    --body-size: 1.1rem;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    background-color: var(--color-fondo) !important;
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    color: var(--color-primario);
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
 }
 
+h1,
+h2 {
+    font-family: var(--font-heading) !important;
+    color: var(--color-primario);
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
 
+h1 {
+    font-size: var(--h1-size);
+    margin-bottom: 24px;
+}
 
-/* --- Hero Section --- */
-.hero-container {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 40px;
-    max-width: 1200px;
+h2 {
+    font-size: var(--h2-size);
+    letter-spacing: 1px;
+    margin: 56px 0 32px 0;
+}
+
+/* ==========================================
+    HERO SECTION (TÍTULO, IMAGEN GRANDE Y TEXTO CENTRADO)
+    ========================================== */
+.hero-container,
+.hero-agendas-container,
+.hero-boceto-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 960px;
     margin: 0 auto 50px auto;
-    padding: 0 40px;
+    padding: 40px 20px 20px 20px;
 }
 
-.hero-bloque-imagen {
-    background-color: transparent !important; /* Eliminamos fondo */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    height: 450px;
+.hero-bloque-imagen,
+.hero-agendas-img-box,
+.hero-image-container {
+    background-color: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 640px !important;
+    max-width: 92vw !important;
+    height: 410px !important;
+    padding: 0 !important;
+    margin: 0 auto 24px auto !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
 }
 
-.hero-bloque-imagen img {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    border-radius: 15px;
+.hero-bloque-imagen img,
+.hero-agendas-img-box img,
+.hero-image-container img,
+.hero-container img,
+.hero-agendas-container img,
+.hero-boceto-container img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    display: block !important;
 }
-.hero-bloque-frase p {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 300; /* Esto elimina la negrilla y lo hace ligero */
-    font-size: 1.1rem; /* El tamaño que definiste como --body-size */
-    color: #3D334E;
-    line-height: 1.6; /* Mejora la legibilidad al espaciar las líneas */
-    text-align: center; /* Mantén la alineación centrada como en tu estructura */
-    max-width: 600px; /* Opcional: limita el ancho para que no sea una línea muy larga */
+
+.hero-bloque-frase,
+.hero-agendas-texto,
+.hero-texto {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center !important;
+}
+
+.hero-bloque-frase p,
+.hero-agendas-texto p,
+.hero-texto p,
+.hero-container p {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: var(--body-size);
+    color: var(--color-texto-suave);
+    line-height: 1.65;
+    text-align: center !important;
+    max-width: 680px;
     margin: 0 auto;
 }
 
-/* --- Grilla de Productos --- */
-.grid-productos {
+/* ==========================================
+    GRILLA DE PRODUCTOS Y TARJETAS
+    ========================================== */
+.grid-productos,
+.grid-productos-boceto {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 30px;
+    gap: 28px;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
 }
 
-/* AQUÍ ESTABA EL "CUADRADO": La tarjeta tiene fondo blanco */
-.tarjeta-producto {
-    background-color: #ffffff; 
-    border-radius: 20px; /* Bordes redondeados de la tarjeta */
+.tarjeta-producto,
+.tarjeta-original {
+    background-color: #ffffff;
+    border-radius: 0px !important;
     padding: 20px;
-    width: calc(25% - 23px);
-    min-width: 230px;
+    width: calc(25% - 21px);
+    min-width: 235px;
     position: relative;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 8px 24px rgba(61, 51, 78, 0.04);
+    border: 1px solid rgba(61, 51, 78, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease;
 }
 
-/* --- Contenedor de Imagen Limpio --- */
-.contenedor-img {
+.tarjeta-producto:hover,
+.tarjeta-original:hover {
+    transform: none !important;
+    box-shadow: 0 12px 30px rgba(61, 51, 78, 0.1);
+}
+
+.contenedor-img,
+.contenedor-img-original {
     width: 100%;
-    height: 50px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     margin-bottom: 16px;
-    padding: 20px;
-    
-    /* FORZAMOS TRANSPARENCIA TOTAL */
-    background: transparent !important; 
+    padding: 0;
+    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    border-radius: 0px !important;
 }
 
-.contenedor-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; 
-    display: block;
+.contenedor-img img,
+.contenedor-img-original img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
     border: none !important;
+    border-radius: 0px !important;
+    transition: transform 0.45s ease;
 }
 
-/* --- Detalles --- */
+.tarjeta-producto:hover .contenedor-img img,
+.tarjeta-original:hover .contenedor-img-original img {
+    transform: scale(1.08);
+}
+
+.tarjeta-producto h3,
+.tarjeta-original h3 {
+    font-family: var(--font-heading) !important;
+    font-size: var(--h3-size);
+    color: var(--color-primario);
+    margin: 8px 0;
+    font-weight: 700;
+    text-align: center;
+}
+
 .prod-desc {
     text-align: center;
-    color: #9F8E93;
+    color: var(--color-texto-suave);
     margin-bottom: 15px;
     font-size: 14px;
 }
 
-.prod-footer {
+.prod-footer,
+.footer-tarjeta {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
+    margin-top: auto;
+    width: 100%;
 }
 
+/* ==========================================
+    RESPONSIVE
+    ========================================== */
+@media (max-width: 992px) {
+    .tarjeta-producto,
+    .tarjeta-original {
+        width: calc(33.333% - 19px);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    h2 {
+        font-size: 1.85rem;
+    }
+
+    .hero-bloque-imagen,
+    .hero-agendas-img-box,
+    .hero-image-container {
+        width: 420px !important;
+        max-width: 92vw !important;
+        height: 280px !important;
+    }
+
+    .tarjeta-producto,
+    .tarjeta-original {
+        width: calc(50% - 14px);
+    }
+}
+
+@media (max-width: 480px) {
+    .tarjeta-producto,
+    .tarjeta-original {
+        width: 100%;
+    }
+}

@@ -1,47 +1,56 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import '../styles/velas.css';
 import Navbar from "../componentes/Navbar";
 import Whatsapp from "../componentes/whatsapp";
 import Footer from "../componentes/Footer";
-import Imagenes from "../componentes/imagenes";
+
+import velaHeroImg from "../assets/Fondo-de-pantalla-velas.png";
+import velaSinAroma2Img from "../assets/vela-sin-aroma-2.jpeg";
+import velaSinAroma3Img from "../assets/vela-sin-aroma-3.jpeg";
+import velaSinAroma1Img from "../assets/Velas-sin-aroma-1.jpeg";
+import velaPesebre2Img from "../assets/vela-con-pesebre-2.jpeg";
+import velaPesebre1Img from "../assets/vela-con-pesebre-1.jpeg";
+import velaMangoImg from "../assets/vela-con-aroma-de-mango.jpeg";
+
+const CLAVE_CARRITO = 'carritoTresCorazones';
 
 export default function VelasPage() {
   const [cartCount, setCartCount] = useState(0);
   const [buttonStates, setButtonStates] = useState({});
 
-  const CLAVE_CARRITO = 'carritoTresCorazones';
-
   const productos = [
-    { id: 2, nombre: "Vela Arcángel Custodio", precio: 40000, imagen: "img/vela sin aroma 2.jpeg" },
-    { id: 3, nombre: "Vela Devoción Mariana", precio: 40000, imagen: "img/vela sin aroma 3.jpeg" },
-    { id: 5, nombre: "Vela Destello de Belén", precio: 40000, imagen: "img/Velas sin aroma 1.jpeg" },
-    { id: 6, nombre: "Vela Calidez del Bosque", precio: 40000, imagen: "img/vela con pesebre 2.jpeg" },
-    { id: 7, nombre: "Vela Luz de Providencia", precio: 40000, imagen: "img/vela con pesebre 1.jpeg" },
-    { id: 8, nombre: "Vela Sagrada Familia", precio: 40000, imagen: "img/vela con aroma de mango.jpeg" }
+    { id: 2, nombre: "Vela Arcángel Custodio", precio: 40000, imagen: velaSinAroma2Img },
+    { id: 3, nombre: "Vela Devoción Mariana", precio: 40000, imagen: velaSinAroma3Img },
+    { id: 5, nombre: "Vela Destello de Belén", precio: 40000, imagen: velaSinAroma1Img },
+    { id: 6, nombre: "Vela Calidez del Bosque", precio: 40000, imagen: velaPesebre2Img },
+    { id: 7, nombre: "Vela Luz de Providencia", precio: 40000, imagen: velaPesebre1Img },
+    { id: 8, nombre: "Vela Sagrada Familia", precio: 40000, imagen: velaMangoImg }
   ];
-
-  useEffect(() => {
-    actualizarContador();
-  }, []);
 
   const actualizarContador = () => {
     const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+    const totalItems = carrito.reduce((sum, item) => sum + (parseInt(item.cantidad, 10) || 1), 0);
     setCartCount(totalItems);
   };
 
+  useEffect(() => {
+    actualizarContador();
+    window.addEventListener('storage', actualizarContador);
+    return () => window.removeEventListener('storage', actualizarContador);
+  }, []);
+
   const agregarAlCarrito = (id, nombre, precio, imagenSrc) => {
     let carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    const existe = carrito.find(item => item.id === id);
+    const existe = carrito.find(item => String(item.id) === String(id));
     
     if (existe) {
-      existe.cantidad += 1;
+      existe.cantidad = (parseInt(existe.cantidad, 10) || 1) + 1;
     } else {
-      carrito.push({ id, nombre, precio: parseInt(precio, 10), imagen: imagenSrc, cantidad: 1 });
+      carrito.push({ id: String(id), nombre, precio: parseInt(precio, 10), imagen: imagenSrc, cantidad: 1 });
     }
 
     localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    window.dispatchEvent(new Event('storage'));
     actualizarContador();
 
     setButtonStates(prev => ({ ...prev, [id]: true }));
@@ -106,7 +115,7 @@ export default function VelasPage() {
           width: 100%; 
           height: 500px; 
           overflow: hidden; 
-          border-radius: 16px; 
+          border-radius: 0px; 
           box-shadow: none; 
           margin: 0 auto 25px auto; 
           border: none;
@@ -117,7 +126,7 @@ export default function VelasPage() {
           width: 100%; 
           height: 100%; 
           object-fit: cover; 
-          border-radius: 16px;
+          border-radius: 0px;
         }
 
         .hero-texto { 
@@ -158,7 +167,7 @@ export default function VelasPage() {
 
         .tarjeta-original { 
           background-color: #ffffff; 
-          border-radius: 25px; 
+          border-radius: 0px; 
           padding: 25px; 
           width: calc(25% - 23px); 
           min-width: 250px; 
@@ -176,7 +185,7 @@ export default function VelasPage() {
 
         .contenedor-img-original { 
           background-color: var(--color-fondo); 
-          border-radius: 20px; 
+          border-radius: 0px; 
           height: 240px; 
           display: flex; 
           align-items: center; 
@@ -191,6 +200,7 @@ export default function VelasPage() {
           width: 100%; 
           height: 100%; 
           object-fit: cover; 
+          border-radius: 0px;
           transition: transform 0.4s ease; 
         }
 
@@ -226,7 +236,7 @@ export default function VelasPage() {
           border: none; 
           width: 42px; 
           height: 42px; 
-          border-radius: 14px; 
+          border-radius: 0px; 
           color: #ffffff; 
           cursor: pointer; 
           display: flex; 
@@ -266,7 +276,7 @@ export default function VelasPage() {
         <h1>VELAS</h1>
         
         <div className="hero-bloque-imagen">
-          <Imagenes src="img/Fondo de pantalla velas.png" alt="Velas Tres Corazones" className="logo-central-original" />
+          <img src={velaHeroImg} alt="Velas Tres Corazones" className="logo-central-original" />
         </div>
 
         <div className="hero-texto">
@@ -278,27 +288,43 @@ export default function VelasPage() {
       <main>
         <h2 className="productos-seccion-titulo">Modelos Disponibles</h2>
         <section className="grid-productos-boceto">
-          {productos.map(p => (
-            <div 
-              key={p.id} 
-              className="tarjeta-original" 
-              data-id={p.id}
-            >
-              <div className="contenedor-img-original">
-                <img src={p.imagen} alt={p.nombre} />
+          {productos.map(p => {
+            const tieneChulo = Boolean(buttonStates[p.id]);
+
+            return (
+              <div 
+                key={p.id} 
+                className="tarjeta-original" 
+                data-id={p.id}
+              >
+                <div className="contenedor-img-original">
+                  <img src={p.imagen} alt={p.nombre} />
+                </div>
+                <h3>{p.nombre}</h3>
+                <div className="footer-tarjeta">
+                  <span className="precio-original">${p.precio.toLocaleString('es-CO')}</span>
+                  <button 
+                    type="button"
+                    aria-label={`Agregar ${p.nombre} al carrito`}
+                    className={`btn-carrito-original ${tieneChulo ? 'btn-carrito-exito' : ''}`}
+                    onClick={() => agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen)}
+                  >
+                    {tieneChulo ? (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
               </div>
-              <h3>{p.nombre}</h3>
-              <div className="footer-tarjeta">
-                <span className="precio-original">${p.precio.toLocaleString()}</span>
-                <button 
-                  className={`btn-carrito-original ${buttonStates[p.id] ? 'btn-carrito-exito' : ''}`}
-                  onClick={() => agregarAlCarrito(p.id, p.nombre, p.precio, p.imagen)}
-                >
-                  <i className={`fa-solid ${buttonStates[p.id] ? 'fa-check' : 'fa-cart-shopping'}`}></i>
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
       </main>
 

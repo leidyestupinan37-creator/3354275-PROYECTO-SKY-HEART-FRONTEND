@@ -1,27 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+
+import logoTresCorazones from '../assets/logo-removebg-preview.png';
+
 import { loginRequest } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
 
-const REMEMBER_USER_KEY = 'skyheart_remembered_user';
 
-const obtenerRutaPorRoles = (roles = []) => {
-    const lista = Array.isArray(roles)
-        ? roles.map((r) =>
-              (typeof r === 'string' ? r : r?.rol || r?.nombre || r?.authority || '')
-                  .trim()
-                  .toUpperCase()
-          )
-        : [];
-
-    // Activa estas rutas cuando las agregues en AppRouter.jsx:
-    // if (lista.includes('ROLE_ADMINISTRADOR') || lista.includes('ROLE_ADMIN')) return '/admin';
-    // if (lista.includes('ROLE_BODEGA')) return '/bodega';
-    // if (lista.includes('ROLE_DOMICILIARIO')) return '/domicilios';
-
-    void lista;
-    return '/';
-};
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
@@ -67,23 +52,28 @@ export default function Login({ onLoginSuccess }) {
                 return;
             }
 
-            try {
-                if (remember) {
-                    localStorage.setItem(REMEMBER_USER_KEY, usuarioLimpio);
-                } else {
-                    localStorage.removeItem(REMEMBER_USER_KEY);
-                }
-            } catch {
-                // Ignorar errores de almacenamiento
-            }
 
-            login(data);
-
-            const rutaDestino = obtenerRutaPorRoles(data?.roles);
 
             if (onLoginSuccess) {
                 onLoginSuccess(data, rutaDestino);
             }
+            nombreCliente = clienteEncontrado.nombre || email.split('@')[0];
+        } else {
+            nombreCliente = email.split('@')[0];
+            
+            const nuevoCliente = { email, password, nombre: nombreCliente };
+            usuariosRegistrados.push(nuevoCliente);
+            localStorage.setItem('usuariosTresCorazones', JSON.stringify(usuariosRegistrados));
+        }
+
+        const datosUsuario = {
+            nombre: nombreCliente,
+            email: email,
+            rol: 'cliente'
+        };
+        localStorage.setItem('usuarioLogueado', JSON.stringify(datosUsuario));
+
+
 
             navigate(rutaDestino, { replace: true });
         } catch (err) {
@@ -343,9 +333,7 @@ export default function Login({ onLoginSuccess }) {
             <div className="login-wrapper-container">
                 <div className="login-container">
                     <div className="logo-container">
-                        <img
-                            src="img/logo-removebg-preview.png"
-                            alt="LOGO"
+
                             onClick={handleLogoClick}
                             style={{ cursor: 'pointer' }}
                         />
