@@ -391,7 +391,6 @@ export default function Navbar({ usuario: usuarioProp }) {
                     </Link>
                 </div>
 
-                {/* Acciones de la derecha: Carrito púrpura y Menú de 3 líneas */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <Link
                         to="/carrito"
