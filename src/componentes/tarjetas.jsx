@@ -1,12 +1,60 @@
-import React from 'react';
+import React, { useState } from 'react';
+
+const CLAVE_CARRITO = 'carritoTresCorazones';
 
 export default function Tarjetas({ producto, index, activeButtons, agregarAlCarrito }) {
+    const [chuloLocal, setChuloLocal] = useState(false);
+
     const rutaImagen = producto.imagen || producto.img;
     const precioFinal = producto.precioNum || producto.precio;
-    const precioFormateado = producto.precioTexto || `$${(precioFinal || 0).toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
-    
-    // Verifica si el botón específico de este producto está activo (mostrando el check)
-    const estaAgregado = activeButtons && activeButtons[producto.id];
+    const precioFormateado =
+        producto.precioTexto ||
+        `$${Number(precioFinal || 0).toLocaleString('es-CO', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+        })}`;
+
+    const estaAgotado = Boolean(producto.agotado);
+    const estaAgregado = Boolean((activeButtons && activeButtons[producto.id]) || chuloLocal);
+
+    const guardarEnCarritoPorDefecto = () => {
+        const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+        const idStr = String(producto.id);
+        const idx = carrito.findIndex((item) => String(item.id) === idStr);
+
+        if (idx !== -1) {
+            carrito[idx] = {
+                ...carrito[idx],
+                cantidad: (parseInt(carrito[idx].cantidad, 10) || 1) + 1,
+            };
+        } else {
+            carrito.push({
+                id: idStr,
+                nombre: producto.nombre,
+                precio: Number(precioFinal || 0),
+                cantidad: 1,
+                imagen: rutaImagen,
+            });
+        }
+
+        localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        window.dispatchEvent(new Event('storage'));
+    };
+
+    const handleClick = () => {
+        if (estaAgotado) return;
+
+        if (typeof agregarAlCarrito === 'function') {
+            agregarAlCarrito(producto);
+        } else {
+            guardarEnCarritoPorDefecto();
+        }
+
+        setChuloLocal(true);
+        setTimeout(() => {
+            setChuloLocal(false);
+        }, 1200);
+    };
 
     return (
         <>
@@ -36,6 +84,7 @@ export default function Tarjetas({ producto, index, activeButtons, agregarAlCarr
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    position: relative;
                 }
 
                 .contenedor-img-original img {
@@ -96,42 +145,65 @@ export default function Tarjetas({ producto, index, activeButtons, agregarAlCarr
                     transition: background-color 0.2s ease, transform 0.1s ease;
                 }
 
-                .btn-carrito-original:hover {
+                .btn-carrito-original:hover:not(:disabled) {
                     background-color: #9d85d6;
                 }
 
-                .btn-carrito-original:active {
+                .btn-carrito-original:active:not(:disabled) {
                     transform: scale(0.92);
                 }
 
-                .btn-carrito-original i {
-                    color: #ffffff !important;
-                    font-size: 1rem !important;
+                .btn-carrito-original.chulo-activo {
+                    background-color: #7E738F !important;
+                }
+
+                .btn-carrito-original:disabled {
+                    background-color: #D9D4E0;
+                    cursor: not-allowed;
                 }
             `}</style>
 
-            <div 
-                className="tarjeta-original" 
-                data-id={producto.id} 
-                data-nombre={producto.nombre} 
+            <div
+                className="tarjeta-original"
+                data-id={producto.id}
+                data-nombre={producto.nombre}
                 data-precio={precioFinal}
             >
                 <div className="contenedor-img-original">
                     <img src={rutaImagen} alt={producto.nombre} />
                 </div>
-                
+
                 <div className="tarjeta-cuerpo">
                     <h3>{producto.nombre}</h3>
-                    
+
                     <div className="footer-tarjeta">
                         <span className="precio-original">{precioFormateado}</span>
                         <button
-                            className="btn-carrito-original btn-agregar-carrito"
-                            onClick={() => agregarAlCarrito(producto)}
+                            className={`btn-carrito-original btn-agregar-carrito ${estaAgregado ? 'chulo-activo' : ''}`}
+                            onClick={handleClick}
+                            disabled={estaAgotado}
                             type="button"
-                            aria-label="Agregar al carrito"
+                            aria-label={estaAgotado ? `${producto.nombre} agotado` : `Agregar ${producto.nombre} al carrito`}
                         >
-                            <i className={`fa-solid ${estaAgregado ? 'fa-check' : 'fa-cart-shopping'}`}></i>
+                            {estaAgotado ? (
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="9" cy="21" r="1" />
+                                    <circle cx="20" cy="21" r="1" />
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                    <line x1="12" y1="8" x2="12" y2="14" />
+                                    <polyline points="9 11 12 14 15 11" />
+                                </svg>
+                            ) : estaAgregado ? (
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            ) : (
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="9" cy="21" r="1" />
+                                    <circle cx="20" cy="21" r="1" />
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                </svg>
+                            )}
                         </button>
                     </div>
                 </div>

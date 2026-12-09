@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-import PaginaPrincipal from "../paginas/paginaPrincipal.jsx";
+import PaginaPrincipal from "../paginas/paginaprincipal.jsx";
 import Agendas from "../paginas/agendas.jsx";
 import Carrito from "../paginas/carrito.jsx";
 import Contacto from "../paginas/contacto.jsx";
@@ -10,7 +10,7 @@ import KitsEsenciales from "../paginas/kitsEsenciales.jsx";
 import Login from "../paginas/login.jsx";
 import Manillas from "../paginas/manillas.jsx";
 import MisPedidos from "../paginas/misPedidos.jsx";
-import Mugs from "../paginas/mugs.jsx";
+import Mugs from "../paginas/Mugs.jsx";
 import OlvidarContrasena from "../paginas/olvidarContrasena.jsx";
 import Planificadores from "../paginas/planificadores.jsx";
 import Promociones from "../paginas/promociones.jsx";
@@ -21,7 +21,7 @@ import SolicitarDevoluciones from "../paginas/solicitardevoluciones.jsx";
 import Termos from "../paginas/termos.jsx";
 import ToteBags from "../paginas/totebags.jsx";
 import Velas from "../paginas/velas.jsx";
-import CajitasEmociones from "../paginas/cajitasEmociones.jsx";
+import CajitasEmociones from "../paginas/cajitasemociones.jsx";
 
 function RutaProtegida({ children, rolesPermitidos = [] }) {
   const { isAuthenticated, roles = [] } = useAuth();

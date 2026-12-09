@@ -4,35 +4,48 @@ export default function Footer() {
     return (
         <>
             <style>{`
-                .footer-container {
-                    width: 100vw !important;
-                    max-width: none !important;
+                footer.tc-footer-full {
                     position: relative !important;
                     left: 50% !important;
-                    right: 50% !important;
-                    margin-left: -50vw !important;
-                    margin-right: -50vw !important;
-                    background-color: #B29FE4;
-                    padding: 18px 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    box-sizing: border-box;
-                    margin-top: auto;
+                    transform: translateX(-50%) !important;
+                    width: 100vw !important;
+                    min-width: 100vw !important;
+                    max-width: 100vw !important;
+                    margin: 0 !important;
+                    margin-top: auto !important;
+                    background-color: #B29FE4 !important;
+                    min-height: 58px;
+                    padding: 16px 24px;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    box-sizing: border-box !important;
+                    z-index: 1;
                 }
 
-                .footer-text {
-                    font-family: 'Poppins', sans-serif;
-                    font-size: 0.9rem;
-                    color: #ffffff;
+                footer.tc-footer-full .tc-footer-text {
+                    font-family: 'Poppins', sans-serif !important;
+                    font-size: 0.92rem;
+                    font-weight: 400;
+                    color: #ffffff !important;
                     text-align: center;
                     margin: 0;
-                    letter-spacing: 0.5px;
+                    line-height: 1.4;
+                    letter-spacing: 0.4px;
+                }
+
+                @media (max-width: 576px) {
+                    footer.tc-footer-full {
+                        padding: 14px 16px;
+                    }
+                    footer.tc-footer-full .tc-footer-text {
+                        font-size: 0.85rem;
+                    }
                 }
             `}</style>
 
-            <footer className="footer-container">
-                <p className="footer-text">
+            <footer className="tc-footer-full">
+                <p className="tc-footer-text">
                     © 2026 Tres Corazones | Hecho con fe 🤍
                 </p>
             </footer>
