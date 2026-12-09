@@ -391,7 +391,6 @@ export default function Navbar({ usuario: usuarioProp }) {
                     </Link>
                 </div>
 
-
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <Link
                         to="/carrito"

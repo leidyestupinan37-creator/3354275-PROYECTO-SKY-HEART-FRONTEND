@@ -86,9 +86,9 @@ export default function Registrarse() {
       }
     } catch (err) {
       const mensajeBackend =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        (typeof err?.response?.data === 'string' ? err.response.data : null) ||
         'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.';
       setError(mensajeBackend);
     } finally {
