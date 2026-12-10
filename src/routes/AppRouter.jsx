@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -11,7 +12,7 @@ import Login from "../paginas/login.jsx";
 import Manillas from "../paginas/manillas.jsx";
 import MisPedidos from "../paginas/misPedidos.jsx";
 import Mugs from "../paginas/Mugs.jsx";
-import OlvidarContrasena from "../paginas/olvidarContrasena.jsx";
+import OlvidarContrasena from "../paginas/olvidarContraseña.jsx";
 import Planificadores from "../paginas/planificadores.jsx";
 import Promociones from "../paginas/promociones.jsx";
 import Registrarse from "../paginas/registrarse.jsx";
