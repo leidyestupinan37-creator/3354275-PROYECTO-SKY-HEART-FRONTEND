@@ -7,28 +7,111 @@ import '../styles/registrarse.css';
 
 import logoPreviewImg from '../assets/logo-removebg-preview.png';
 
-const localidadesBogota = [
-  'Usaquén',
-  'Chapinero',
-  'Santa Fe',
-  'San Cristóbal',
-  'Usme',
-  'Tunjuelito',
-  'Bosa',
-  'Kennedy',
-  'Fontibón',
-  'Engativá',
-  'Suba',
-  'Barrios Unidos',
-  'Teusaquillo',
-  'Los Mártires',
-  'Antonio Nariño',
-  'Puente Aranda',
-  'La Candelaria',
-  'Rafael Uribe Uribe',
-  'Ciudad Bolívar',
-  'Sumapaz',
-];
+const barriosPorLocalidadBogota = {
+  'Usaquén': [
+    'Santa Bárbara', 'Cedritos', 'Chicó Norte (sector)', 'Bella Suiza',
+    'Country Club', 'Usaquén Centro', 'El Codito', 'San Cristóbal Norte',
+    'Barrancas', 'Verbenal', 'Toberín', 'Tibabita',
+  ],
+  'Chapinero': [
+    'Chapinero Central', 'Chapinero Alto', 'El Chicó', 'Rosales',
+    'Quinta Camacho', 'Zona G', 'Zona T', 'El Retiro', 'La Cabrera',
+    'Antiguo Country', 'Marly', 'Pardo Rubio', 'Bosque Calderón',
+  ],
+  'Santa Fe': [
+    'Las Nieves', 'La Macarena', 'Bosque Izquierdo', 'San Diego',
+    'La Veracruz', 'Egipto', 'Belén', 'Las Cruces', 'Laches',
+    'El Rocío', 'Perseverancia',
+  ],
+  'San Cristóbal': [
+    '20 de Julio', 'San Blas', 'La Victoria', 'Altamira',
+    'Bello Horizonte', 'Sosiego', 'Velódromo', 'Santa Inés',
+    'Guacamayas', 'Juan Rey', 'San José Sur',
+  ],
+  'Usme': [
+    'Usme Centro', 'Yomasa', 'Alfonso López', 'Marichuela',
+    'Santa Librada', 'Comuneros', 'Danubio Azul', 'Virrey Sur',
+    'El Uval', 'La Fiscala', 'Chuniza',
+  ],
+  'Tunjuelito': [
+    'Venecia', 'El Tunal', 'San Carlos', 'Fátima', 'Isla del Sol',
+    'Nuevo Muzú', 'Abraham Lincoln', 'San Vicente Ferrer', 'Tunjuelito',
+  ],
+  'Bosa': [
+    'Bosa Centro', 'El Recreo', 'El Porvenir', 'Laureles',
+    'Brasilia', 'San Bernardino', 'Islandia', 'Piamonte',
+    'La Libertad', 'Jiménez de Quesada', 'Clarelandia',
+  ],
+  'Kennedy': [
+    'Ciudad Kennedy', 'Castilla', 'Tintal', 'Patio Bonito',
+    'Timiza', 'Carvajal', 'Mandalay', 'Marsella',
+    'Américas Occidental', 'Banderas', 'Corabastos',
+    'Techotiba', 'Provivienda',
+  ],
+  'Fontibón': [
+    'Fontibón Centro', 'Modelia', 'Hayuelos',
+    'Ciudad Salitre Occidental', 'Capellanía', 'Villemar',
+    'Zona Franca', 'El Recodo', 'Versalles', 'Atahualpa',
+  ],
+  'Engativá': [
+    'Minuto de Dios', 'Quirigua', 'Garcés Navas', 'Boyacá Real',
+    'Santa Cecilia', 'Normandía', 'Estrada', 'Las Ferias',
+    'Álamos', 'Villas de Granada', 'Bochica', 'Bolivia', 'El Cortijo',
+  ],
+  'Suba': [
+    'Suba Centro', 'Niza', 'Prado Veraniego', 'Colina Campestre',
+    'Mazurén', 'Pasadena', 'Pontevedra', 'Ciudad Jardín Norte',
+    'Tibabuyes', 'Rincón de Suba', 'Lisboa', 'La Gaitana',
+    'Aures', 'Guaymaral',
+  ],
+  'Barrios Unidos': [
+    '7 de Agosto', '12 de Octubre', 'La Castellana', 'Rionegro',
+    'Polo Club', 'San Felipe', 'Alcázares', 'Modelo Norte',
+    'Simón Bolívar', 'José Joaquín Vargas', 'Benjamín Herrera',
+  ],
+  'Teusaquillo': [
+    'Teusaquillo', 'La Soledad', 'Palermo', 'Galerías',
+    'Nicolás de Federmán', 'Paulo VI', 'Ciudad Salitre Oriental',
+    'Quinta Paredes', 'Campín', 'Alfonso López', 'Belalcázar',
+    'Acevedo Tejada',
+  ],
+  'Los Mártires': [
+    'Ricaurte', 'Paloquemao', 'Santa Isabel', 'Eduardo Santos',
+    'La Sabana', 'Samper Mendoza', 'El Listón', 'Voto Nacional',
+    'San Victorino (sector)', 'Colseguros',
+  ],
+  'Antonio Nariño': [
+    'Restrepo', 'Ciudad Jardín Sur', 'Policarpa', 'Santander',
+    'Eduardo Frei', 'Villa Mayor (sector)', 'Luna Park',
+    'Caracas', 'La Fragua', 'San Antonio',
+  ],
+  'Puente Aranda': [
+    'Ciudad Montes', 'Galán', 'Muzú', 'Salazar Gómez',
+    'San Rafael', 'Primavera', 'Torremolinos', 'Alcalá',
+    'Santa Matilde', 'Zona Industrial', 'Puente Aranda', 'Veraguas',
+  ],
+  'La Candelaria': [
+    'La Catedral', 'La Concordia', 'Egipto (sector)',
+    'Belén (sector)', 'Santa Bárbara Centro', 'Las Aguas',
+    'Centro Administrativo',
+  ],
+  'Rafael Uribe Uribe': [
+    'Quiroga', 'Olaya', 'Bravo Páez', 'Inglés', 'Claret',
+    'Marruecos', 'Diana Turbay', 'Molinos del Sur',
+    'Gustavo Restrepo', 'San José', 'Marco Fidel Suárez',
+  ],
+  'Ciudad Bolívar': [
+    'Lucero', 'Meissen', 'Perdomo', 'Sierra Morena', 'Jerusalén',
+    'Arborizadora Alta', 'Arborizadora Baja', 'Candelaria La Nueva',
+    'Paraíso', 'San Francisco', 'Vista Hermosa', 'Madelena',
+  ],
+  'Sumapaz': [
+    'Corregimiento de Betania', 'Corregimiento de Nazareth',
+    'Corregimiento de San Juan',
+  ],
+};
+
+const localidadesBogota = Object.keys(barriosPorLocalidadBogota);
 
 const localidadesZipaquira = [
   'Comuna 1',
@@ -36,29 +119,6 @@ const localidadesZipaquira = [
   'Comuna 3',
   'Comuna 4',
   'Comuna 5',
-];
-
-const barriosBogota = [
-  'Centro',
-  'Chapinero',
-  'Cedritos',
-  'Usaquén',
-  'Restrepo',
-  'Venecia',
-  'Bosa Centro',
-  'Kennedy Central',
-  'Fontibón Centro',
-  'El Recodo',
-  'Villemar',
-  'Modelia',
-  'Normandía',
-  'Engativá Pueblo',
-  'Suba Centro',
-  'La Gaitana',
-  'Quirigua',
-  'Minuto de Dios',
-  'La Estrada',
-  'Tintal',
 ];
 
 const barriosZipaquira = [
@@ -145,10 +205,16 @@ export default function Registrarse() {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
-      ...(name === 'ciudad' ? { barrio: '', localidad: '' } : {}),
+      ...(name === 'ciudad'
+        ? { barrio: '', localidad: '' }
+        : {}),
+      ...(name === 'localidad'
+        ? { barrio: '' }
+        : {}),
     }));
   };
 
@@ -214,18 +280,12 @@ export default function Registrarse() {
         err?.response?.data?.error ||
         (typeof err?.response?.data === 'string' ? err.response.data : null) ||
         'No se pudo completar el registro. Verifica tus datos e inténtalo de nuevo.';
+
       setError(mensajeBackend);
     } finally {
       setLoading(false);
     }
   };
-
-  const barriosDisponibles =
-    formData.ciudad === '11001'
-      ? barriosBogota
-      : formData.ciudad === '25899'
-        ? barriosZipaquira
-        : [];
 
   const localidadesDisponibles =
     formData.ciudad === '11001'
@@ -233,6 +293,17 @@ export default function Registrarse() {
       : formData.ciudad === '25899'
         ? localidadesZipaquira
         : [];
+
+  const barriosDisponibles =
+    formData.ciudad === '11001'
+      ? (barriosPorLocalidadBogota[formData.localidad] || [])
+      : formData.ciudad === '25899'
+        ? barriosZipaquira
+        : [];
+
+  const barrioDeshabilitado =
+    !formData.ciudad ||
+    (formData.ciudad === '11001' && !formData.localidad);
 
   return (
     <>
@@ -489,14 +560,16 @@ export default function Registrarse() {
                 value={formData.barrio}
                 onChange={handleChange}
                 required
-                disabled={!formData.ciudad}
+                disabled={barrioDeshabilitado}
               >
                 <option value="">Seleccionar barrio</option>
+
                 {barriosDisponibles.map((barrio) => (
                   <option key={barrio} value={barrio}>
                     {barrio}
                   </option>
                 ))}
+
                 <option value="Otro">Otro</option>
               </select>
             </div>
