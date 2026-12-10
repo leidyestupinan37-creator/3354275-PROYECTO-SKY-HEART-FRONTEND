@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -34,6 +35,7 @@ export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [remember, setRemember] = useState(false);
+    const [tipoCuenta, setTipoCuenta] = useState('cliente');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -74,6 +76,24 @@ export default function Login({ onLoginSuccess }) {
                 return;
             }
 
+            const rutaDestino = obtenerRutaPorRoles(data);
+
+            if (
+                tipoCuenta === 'administrador' &&
+                rutaDestino !== '/admin'
+            ) {
+                setError('Esta cuenta no tiene permisos de administrador.');
+                return;
+            }
+
+            if (
+                tipoCuenta === 'cliente' &&
+                rutaDestino === '/admin'
+            ) {
+                setError('Esta cuenta está registrada como administrador.');
+                return;
+            }
+
             try {
                 if (remember) {
                     localStorage.setItem(REMEMBER_USER_KEY, usuarioLimpio);
@@ -85,8 +105,6 @@ export default function Login({ onLoginSuccess }) {
             }
 
             login(data);
-
-            const rutaDestino = obtenerRutaPorRoles(data);
 
             if (onLoginSuccess) {
                 onLoginSuccess(data, rutaDestino);
@@ -375,6 +393,62 @@ export default function Login({ onLoginSuccess }) {
                     <div className="login-header">
                         <h2>INICIAR SESIÓN</h2>
                         <p>Qué alegría verte</p>
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            gap: '12px',
+                            marginTop: '8px',
+                            marginBottom: '20px',
+                        }}
+                    >
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setTipoCuenta('cliente');
+                                setError('');
+                            }}
+                            style={{
+                                padding: '9px 16px',
+                                borderRadius: '20px',
+                                border: tipoCuenta === 'cliente'
+                                    ? '1px solid #B67676'
+                                    : '1px solid #E8D6D6',
+                                backgroundColor: tipoCuenta === 'cliente' ? '#F7E5E5' : '#FFFFFF',
+                                color: '#6D6875',
+                                fontSize: '13px',
+                                fontWeight: tipoCuenta === 'cliente' ? '600' : '400',
+                                cursor: 'pointer',
+                                transition: '0.2s',
+                            }}
+                        >
+                            Cliente
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setTipoCuenta('administrador');
+                                setError('');
+                            }}
+                            style={{
+                                padding: '9px 16px',
+                                borderRadius: '20px',
+                                border: tipoCuenta === 'administrador'
+                                    ? '1px solid #B67676'
+                                    : '1px solid #E8D6D6',
+                                backgroundColor: tipoCuenta === 'administrador' ? '#F7E5E5' : '#FFFFFF',
+                                color: '#6D6875',
+                                fontSize: '13px',
+                                fontWeight: tipoCuenta === 'administrador' ? '600' : '400',
+                                cursor: 'pointer',
+                                transition: '0.2s',
+                            }}
+                        >
+                            Administrador
+                        </button>
                     </div>
 
                     {error && <div className="error-alert">{error}</div>}

@@ -7,7 +7,118 @@ import '../styles/registrarse.css';
 
 import logoPreviewImg from '../assets/logo-removebg-preview.png';
 
+const localidadesBogota = [
+  'Usaquén',
+  'Chapinero',
+  'Santa Fe',
+  'San Cristóbal',
+  'Usme',
+  'Tunjuelito',
+  'Bosa',
+  'Kennedy',
+  'Fontibón',
+  'Engativá',
+  'Suba',
+  'Barrios Unidos',
+  'Teusaquillo',
+  'Los Mártires',
+  'Antonio Nariño',
+  'Puente Aranda',
+  'La Candelaria',
+  'Rafael Uribe Uribe',
+  'Ciudad Bolívar',
+  'Sumapaz',
+];
+
+const localidadesZipaquira = [
+  'Comuna 1',
+  'Comuna 2',
+  'Comuna 3',
+  'Comuna 4',
+  'Comuna 5',
+];
+
+const barriosBogota = [
+  'Centro',
+  'Chapinero',
+  'Cedritos',
+  'Usaquén',
+  'Restrepo',
+  'Venecia',
+  'Bosa Centro',
+  'Kennedy Central',
+  'Fontibón Centro',
+  'El Recodo',
+  'Villemar',
+  'Modelia',
+  'Normandía',
+  'Engativá Pueblo',
+  'Suba Centro',
+  'La Gaitana',
+  'Quirigua',
+  'Minuto de Dios',
+  'La Estrada',
+  'Tintal',
+];
+
+const barriosZipaquira = [
+  'Centro',
+  'Terraplén',
+  'San Antonio',
+  'La Concepción',
+  'Casablanca',
+  'Camino Real',
+  'Cataluña',
+  'Mirador del Zipa',
+  'Villa Catalina',
+  'Portachuelo',
+  'La Floresta',
+  'Potosí',
+  'Primero de Mayo',
+  'Los Coclíes',
+  'San Juanito',
+  'El Edén',
+  'Altamira',
+  'Samaria',
+  'Tejar',
+  'Los Cedrales',
+  'América 500',
+  'Villa Luz',
+  'La Libertad',
+  'Nuevo Horizonte',
+  'Rincón del Zipa',
+  'El Prado',
+  'San Carlos',
+  'Santa Isabel',
+  'Comuneros',
+  'Liberia',
+  'La Esperanza',
+  'Santa Clara',
+  'San Rafael',
+  'El Reposo',
+  'La Florida',
+  'Prados del Mirador',
+  'Santa Mónica',
+  'La Esmeralda',
+  'Villa Marina',
+  'Santa Rita',
+  'Villa María',
+  'La Paz',
+  'San Pablo',
+  'Algarra I',
+  'Algarra II',
+  'Algarra III',
+  'Las Villas',
+  'Julio Caro',
+  'Villas del Rosario',
+  'Camino de Barandillas',
+  'Rincón de Barandillas',
+  'Portal de Barandillas',
+];
+
 export default function Registrarse() {
+  const [tipoCuenta, setTipoCuenta] = useState('cliente');
+
   const [formData, setFormData] = useState({
     nombreCompleto: '',
     fechaNacimiento: '',
@@ -37,6 +148,7 @@ export default function Registrarse() {
     setFormData((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
+      ...(name === 'ciudad' ? { barrio: '', localidad: '' } : {}),
     }));
   };
 
@@ -44,6 +156,13 @@ export default function Registrarse() {
     e.preventDefault();
     setError('');
     setMensajeExito('');
+
+    if (tipoCuenta === 'administrador') {
+      setError(
+        'El registro de administradores requiere autorización. Comunícate con el administrador del sistema.'
+      );
+      return;
+    }
 
     if (formData.password.length < 6) {
       setError('La contraseña debe tener al menos 6 caracteres.');
@@ -101,6 +220,20 @@ export default function Registrarse() {
     }
   };
 
+  const barriosDisponibles =
+    formData.ciudad === '11001'
+      ? barriosBogota
+      : formData.ciudad === '25899'
+        ? barriosZipaquira
+        : [];
+
+  const localidadesDisponibles =
+    formData.ciudad === '11001'
+      ? localidadesBogota
+      : formData.ciudad === '25899'
+        ? localidadesZipaquira
+        : [];
+
   return (
     <>
       <style>{`
@@ -140,6 +273,70 @@ export default function Registrarse() {
         <div className="title">
           <h1>Crear Cuenta</h1>
           <p>Únete a Tres Corazones y empieza tu experiencia.</p>
+        </div>
+
+        <div className="form-group">
+          <label>¿Cómo deseas registrarte?</label>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '12px',
+              marginTop: '8px',
+              marginBottom: '15px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setTipoCuenta('cliente');
+                setError('');
+              }}
+              style={{
+                padding: '9px 16px',
+                borderRadius: '20px',
+                border:
+                  tipoCuenta === 'cliente'
+                    ? '1px solid #B67676'
+                    : '1px solid #E8D6D6',
+                backgroundColor:
+                  tipoCuenta === 'cliente' ? '#F7E5E5' : '#FFFFFF',
+                color: '#6D6875',
+                fontSize: '13px',
+                fontWeight: tipoCuenta === 'cliente' ? '600' : '400',
+                cursor: 'pointer',
+                transition: '0.2s',
+              }}
+            >
+              Cliente
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setTipoCuenta('administrador');
+                setError('');
+              }}
+              style={{
+                padding: '9px 16px',
+                borderRadius: '20px',
+                border:
+                  tipoCuenta === 'administrador'
+                    ? '1px solid #B67676'
+                    : '1px solid #E8D6D6',
+                backgroundColor:
+                  tipoCuenta === 'administrador' ? '#F7E5E5' : '#FFFFFF',
+                color: '#6D6875',
+                fontSize: '13px',
+                fontWeight: tipoCuenta === 'administrador' ? '600' : '400',
+                cursor: 'pointer',
+                transition: '0.2s',
+              }}
+            >
+              Administrador
+            </button>
+          </div>
         </div>
 
         {error && (
@@ -196,6 +393,7 @@ export default function Registrarse() {
               <input
                 type="date"
                 name="fechaNacimiento"
+                max={new Date().toISOString().split('T')[0]}
                 value={formData.fechaNacimiento}
                 onChange={handleChange}
                 required
@@ -286,24 +484,47 @@ export default function Registrarse() {
           <div className="row">
             <div className="form-group">
               <label>Barrio</label>
-              <input
-                type="text"
+              <select
                 name="barrio"
-                placeholder="Tu barrio"
                 value={formData.barrio}
                 onChange={handleChange}
-              />
+                required
+                disabled={!formData.ciudad}
+              >
+                <option value="">Seleccionar barrio</option>
+                {barriosDisponibles.map((barrio) => (
+                  <option key={barrio} value={barrio}>
+                    {barrio}
+                  </option>
+                ))}
+                <option value="Otro">Otro</option>
+              </select>
             </div>
 
             <div className="form-group">
-              <label>Localidad</label>
-              <input
-                type="text"
+              <label>
+                {formData.ciudad === '25899' ? 'Comuna' : 'Localidad'}
+              </label>
+
+              <select
                 name="localidad"
-                placeholder="Tu localidad"
                 value={formData.localidad}
                 onChange={handleChange}
-              />
+                required
+                disabled={!formData.ciudad}
+              >
+                <option value="">
+                  {formData.ciudad === '25899'
+                    ? 'Seleccionar comuna'
+                    : 'Seleccionar localidad'}
+                </option>
+
+                {localidadesDisponibles.map((localidad) => (
+                  <option key={localidad} value={localidad}>
+                    {localidad}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
