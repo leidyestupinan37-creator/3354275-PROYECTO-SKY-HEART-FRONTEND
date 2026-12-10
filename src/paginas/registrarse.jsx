@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registroClienteRequest } from '../api/auth';
@@ -15,8 +16,10 @@ export default function Registrarse() {
     numeroDocumento: '',
     correo: '',
     celular: '',
+    direccion: '',
     barrio: '',
     localidad: '',
+    ciudad: '',
     password: '',
     confirmPassword: '',
     aceptarTerminos: false,
@@ -68,8 +71,10 @@ export default function Registrarse() {
         numeroDocumento: formData.numeroDocumento.trim(),
         correo: formData.correo.trim(),
         celular: formData.celular.trim(),
+        direccion: formData.direccion.trim(),
         barrio: formData.barrio.trim(),
         localidad: formData.localidad.trim(),
+        ciudad: formData.ciudad,
         password: formData.password,
       };
 
@@ -266,6 +271,18 @@ export default function Registrarse() {
             />
           </div>
 
+          <div className="form-group">
+            <label>Dirección Exacta</label>
+            <input
+              type="text"
+              name="direccion"
+              placeholder="Ej. Calle 14 # 100-20"
+              value={formData.direccion}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
           <div className="row">
             <div className="form-group">
               <label>Barrio</label>
@@ -288,6 +305,20 @@ export default function Registrarse() {
                 onChange={handleChange}
               />
             </div>
+          </div>
+
+          <div className="form-group">
+            <label>Ciudad</label>
+            <select
+              name="ciudad"
+              value={formData.ciudad}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Seleccionar ciudad</option>
+              <option value="11001">Bogotá D.C.</option>
+              <option value="25899">Zipaquirá</option>
+            </select>
           </div>
 
           <div className="form-group">

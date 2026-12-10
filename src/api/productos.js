@@ -1,16 +1,35 @@
-import apiClient from "./client";
 
-export const obtenerProductos = async () => {
-  const { data } = await apiClient.get("/api/productos");
-  return data;
+const URL = "http://localhost:8080/api/productos";
+
+// Consultar todos los productos
+export const obtenerProductos = async (signal) => {
+  const response = await fetch(URL, { signal });
+
+  if (!response.ok) {
+    throw new Error("Error al consultar los productos");
+  }
+
+  return await response.json();
 };
 
-export const obtenerProductoPorId = async (id) => {
-  const { data } = await apiClient.get(`/api/productos/${id}`);
-  return data;
+// Consultar producto por ID
+export const obtenerProductoPorId = async (id, signal) => {
+  const response = await fetch(`${URL}/${id}`, { signal });
+
+  if (!response.ok) {
+    throw new Error("Error al consultar el producto");
+  }
+
+  return await response.json();
 };
 
-export const obtenerCategorias = async () => {
-  const { data } = await apiClient.get("/api/categorias");
-  return data;
+// Consultar categorías
+export const obtenerCategorias = async (signal) => {
+  const response = await fetch("http://localhost:8080/api/categorias", { signal });
+
+  if (!response.ok) {
+    throw new Error("Error al consultar las categorías");
+  }
+
+  return await response.json();
 };
