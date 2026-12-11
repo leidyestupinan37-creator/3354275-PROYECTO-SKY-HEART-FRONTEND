@@ -309,6 +309,18 @@ export default function Navbar({ usuario: usuarioProp }) {
                     transition: background-color 0.2s ease, color 0.2s ease;
                 }
 
+                .nav-menu a.menu-nav-link {
+                    text-align: center;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                }
+
+                .nav-menu a.menu-nav-link.active {
+                    background-color: transparent;
+                    color: #9c80d4;
+                    font-weight: 600;
+                }
+
                 .nav-menu a:hover,
                 .nav-menu a.active {
                     background-color: #f7f4fc;
@@ -421,67 +433,61 @@ export default function Navbar({ usuario: usuarioProp }) {
                 </div>
 
                 <nav className={`nav-menu ${menuActive ? 'active' : ''}`} style={{ zIndex: 10000 }}>
-                    {!esAdmin && (
-                        <>
-                            <Link
-                                to="/"
-                                onClick={irAlInicio}
-                                className={location.pathname === '/' ? 'active' : ''}
-                            >
-                                Inicio
-                            </Link>
-                            <Link
-                                to="/promociones"
-                                onClick={cerrarMenu}
-                                className={location.pathname === '/promociones' ? 'active' : ''}
-                            >
-                                Promociones
-                            </Link>
-                            <Link
-                                to="/sobrenosotros"
-                                onClick={cerrarMenu}
-                                className={location.pathname === '/sobrenosotros' ? 'active' : ''}
-                            >
-                                Sobre Nosotros
-                            </Link>
-                        </>
-                    )}
+                    <Link
+                        to="/"
+                        onClick={irAlInicio}
+                        className={`menu-nav-link ${location.pathname === '/' ? 'active' : ''}`}
+                    >
+                        INICIO
+                    </Link>
+                    <Link
+                        to="/promociones"
+                        onClick={cerrarMenu}
+                        className={`menu-nav-link ${location.pathname === '/promociones' ? 'active' : ''}`}
+                    >
+                        PROMOCIONES
+                    </Link>
+                    <Link
+                        to="/sobrenosotros"
+                        onClick={cerrarMenu}
+                        className={`menu-nav-link ${location.pathname === '/sobrenosotros' ? 'active' : ''}`}
+                    >
+                        SOBRE NOSOTROS
+                    </Link>
 
                     {esCliente && (
                         <>
                             <Link
                                 to="/mispedidos"
                                 onClick={cerrarMenu}
-                                className={location.pathname === '/mispedidos' ? 'active' : ''}
+                                className={`menu-nav-link ${location.pathname === '/mispedidos' ? 'active' : ''}`}
                             >
-                                Mis Pedidos
+                                MIS PEDIDOS
                             </Link>
                             <Link
                                 to="/seguimientopedidos"
                                 onClick={cerrarMenu}
-                                className={location.pathname === '/seguimientopedidos' ? 'active' : ''}
+                                className={`menu-nav-link ${location.pathname === '/seguimientopedidos' ? 'active' : ''}`}
                             >
-                                Seguimiento de Pedidos
+                                SEGUIMIENTO DE PEDIDOS
                             </Link>
                             <Link
                                 to="/solicitardevoluciones"
                                 onClick={cerrarMenu}
-                                className={location.pathname === '/solicitardevoluciones' ? 'active' : ''}
+                                className={`menu-nav-link ${location.pathname === '/solicitardevoluciones' ? 'active' : ''}`}
                             >
-                                Solicitar Devoluciones
+                                SOLICITAR DEVOLUCIONES
                             </Link>
                         </>
                     )}
 
-                    {!esAdmin && (
-                        <Link
-                            to="/contacto"
-                            onClick={cerrarMenu}
-                            className={location.pathname === '/contacto' ? 'active' : ''}
-                        >
-                            Contacto
-                        </Link>
-                    )}
+                    <Link
+                        to="/contacto"
+                        onClick={cerrarMenu}
+                        className={`menu-nav-link ${location.pathname === '/contacto' ? 'active' : ''}`}
+                    >
+                        CONTACTO
+                    </Link>
 
                     <hr className="menu-divider" />
 
@@ -494,6 +500,9 @@ export default function Navbar({ usuario: usuarioProp }) {
                                     fontWeight: 'bold',
                                     fontSize: '0.95rem',
                                     textTransform: 'uppercase',
+                                    textAlign: 'center',
+                                    overflowWrap: 'anywhere',
+                                    wordBreak: 'break-word',
                                 }}
                             >
                                 HOLA {nombreMostrar}
