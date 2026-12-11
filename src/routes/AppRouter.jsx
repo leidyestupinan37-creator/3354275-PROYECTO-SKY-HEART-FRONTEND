@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -23,6 +22,7 @@ import Termos from "../paginas/termos.jsx";
 import ToteBags from "../paginas/totebags.jsx";
 import Velas from "../paginas/velas.jsx";
 import CajitasEmociones from "../paginas/cajitasemociones.jsx";
+import Ingresos from "../paginas/ingresos.jsx";
 
 function RutaProtegida({ children, rolesPermitidos = [] }) {
   const { isAuthenticated, roles = [] } = useAuth();
@@ -71,15 +71,16 @@ export default function AppRouter() {
         <Route path="/velas" element={<Velas />} />
         <Route path="/cajitasemociones" element={<CajitasEmociones />} />
 
-        {/* Descomenta y ajusta estas rutas cuando crees las vistas correspondientes:
         <Route
           path="/admin"
           element={
             <RutaProtegida rolesPermitidos={["ROLE_ADMINISTRADOR"]}>
-              <PanelAdmin />
+              <Ingresos />
             </RutaProtegida>
           }
         />
+
+        {/* Descomenta y ajusta estas rutas cuando crees las vistas correspondientes:
         <Route
           path="/bodega"
           element={
